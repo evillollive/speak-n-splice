@@ -1,0 +1,198 @@
+---
+name: film-project
+description: Set up, organize or resume any film project (doc, narrative, branded) in a standard folder layout, and run doc-style films from brief to assembled cut in FilmCraft in six gated stages.
+---
+
+# Film project
+
+Two parts. Part 1 applies to every film project, whatever kind: where it lives, how its folder is laid out, and how its status is kept. Part 2 is the workflow for doc-style films (brief to assembled cut). Use Part 2 only when the film is doc-style; other kinds of film use Part 1 and whatever workflow fits.
+
+# Part 1: Every film project
+
+## Where
+
+Projects live in one projects folder the user chooses, one subfolder per project: `<projects folder>/<project name>`. A synced cloud folder (Dropbox, Google Drive, OneDrive, iCloud) works well, so files are backed up and reachable from any device. If the user hasn't said where their projects folder is, ask once and note it in the project's `STATUS.md`.
+
+Footage never goes in the projects folder: it stays on a local or external drive, connected to the session separately.
+
+## Layout
+
+```
+<project name>/
+  1 PrePro/
+  2 Transcripts/
+  3 Scripts/
+  4 Edits/
+    _OLD/
+  _Claude/
+  STATUS.md
+```
+
+| Folder | Holds |
+|---|---|
+| `1 PrePro` | Everything before the shoot, kept flat: source materials (call recordings and transcripts, talks, links, bios, references), the brief, question lists, shot lists, and `Footage location.txt` |
+| `2 Transcripts` | Readable transcript documents |
+| `3 Scripts` | Scripts and radio cuts in every version, selects lists, the edit log |
+| `4 Edits` | The current edit project file(s). Every superseded project goes in `4 Edits/_OLD`. The editing app's own folders (auto-save and the like) stay where the app puts them |
+| `_Claude` | Everything Claude needs only for its own work. For doc films: `Transcribe Inbox` (the transcriber's watched folder), `Audio` (per-channel audio pulled from the camera files), `Transcript data` (word-level transcripts), `Script data` (the bite data each script version is built from, `data-vN`), `Claude outputs` (tests and scratch files) |
+| `STATUS.md` | Where the project stands: current files, what's waiting on whom, open items, guardrails |
+
+`Footage location.txt` names the drive and folder the footage is on and what each camera card or folder holds, plus anything needed to play it (a special app build, a codec).
+
+## Rules
+
+- The root holds only these folders and `STATUS.md`. No loose files.
+- The user's working files sit in the numbered folders; Claude's machinery stays in `_Claude`.
+- Files carry version numbers. When a new version of an edit project is saved, the old one moves to `4 Edits/_OLD`. Before moving one, check it holds nothing the current project doesn't.
+- Moving or renaming files: say exactly what will move and get a yes first. Never delete anything without asking.
+- After moving edit projects, remind the user to open them from the new location. Project files that point at footage on an external drive keep working when the project folder moves.
+- If a tool watches a folder in the project (a transcriber's inbox, say), tell the user to repoint it after a move.
+- Never run a build and a save-to-folder of the same file at the same time: the old copy gets saved.
+
+## Status
+
+Read `STATUS.md` first in every session. Update it whenever something is decided, delivered or approved. If there is none, the project is new: create the layout and the file.
+
+## Tidying an existing project
+
+List what's there, propose where each item goes in a short table, get a yes, then move. Duplicates and leftovers go to `_Claude` (or are flagged for deletion), not into the numbered folders.
+
+# Part 2: Doc-style films
+
+This part runs a doc-style video project in six stages and stops for the user's approval after each one. It is thin on purpose: the craft lives in the skills it calls. It holds the order, the gates, and the two technical steps no other skill owns (transcribe and assemble).
+
+Doc style means subject voice only. No narration, nothing invented, every quote verbatim.
+
+### Stages
+
+| # | Stage | Skill that does the work | Gate: what the user approves |
+|---|---|---|---|
+| 1 | Brief | `video-creative-brief` | The brief |
+| 2 | Shoot prep | `shoot-prep` | Their cut-down question list and the shot list |
+| 3 | Transcribe | this skill | Speaker names and the spot-check list |
+| 4 | Radio cut | `interview-stringout` | The script, after as many rounds as it takes |
+| 5 | Revise and learn | `interview-stringout` | The locked script |
+| 6 | Assemble | this skill | The assembled sequence |
+| 7+ | Later: b-roll selection, color, sound | not built | |
+
+Never start a stage before the gate ahead of it is passed. Never skip the gate because the next step looks obvious. Work in small increments the user can review.
+
+If a called skill or app is not installed, say so and point the user to the requirements list in this skill's README. Do not improvise its job.
+
+### Start of every session
+
+1. Read `STATUS.md` (Part 1). If there is none, set up the project per Part 1 and start at stage 1.
+2. Check for updates and report what changed: the FilmCraft app and its command-line tool (same version, always), Whisper Transcriber Suite, and the skills this one calls.
+3. Look before asking. List the connected folders and the Applications folder yourself and work out which tools are there. Do not ask the user what is installed.
+4. Then ask, once and up front, for everything only the user can supply. Do not drip questions through the session.
+
+Update `STATUS.md` at every gate: current stage, decisions made, open questions, file versions.
+
+File locations in the stages below follow the Part 1 layout.
+
+### Questions to ask every project
+
+- How many cameras were on the interview? ("Single camera" means cameras on the interview, not cameras brought to the shoot.)
+- Was audio recorded separately from the camera?
+- Which camera and clips hold the interview, and is there usable talking anywhere else (on-the-fly bites while the subject works)?
+- Who speaks on the recordings?
+- Target runtime, and any shorter versions.
+- Guardrails the subject set (what must not be shown or said).
+
+### Stage 1: Brief
+
+Run `video-creative-brief`. Read every source before asking anything.
+
+### Stage 2: Shoot prep
+
+Run `shoot-prep`. It drafts more questions than needed so the user can cut, and a shot list grouped by location and setup.
+
+### Stage 3: Transcribe
+
+Goal: a word-level, speaker-labelled transcript on every clip that has talking, loaded onto the clips in a FilmCraft project.
+
+1. **Pull audio.** For each camera file with talking, extract every audio channel to its own 16 kHz mono FLAC in `_Claude/Audio` with `scripts/extract-audio.sh` (in this skill's folder). The script also prints each clip's start timecode. This is fast: 18 clips of cinema-camera footage took about two minutes.
+2. **Pick what to transcribe.** For a sit-down interview, use the subject's lavalier channel. For on-the-fly clips, use a mix of the channels. Copy those files into `_Claude/Transcribe Inbox`.
+3. **Transcribe.** Whisper Transcriber Suite watches the inbox. The app must be open on the user's computer. Settings: JSON output on, per-word timestamps on, hotwords from the brief (names, products, jargon), speaker count set to the real number of people, never Auto. The app only picks up new files. Its settings window ignores background clicks, so changing settings needs the user or full control of the screen.
+4. **Label speakers.** Do not trust the app's speaker labels. For a sit-down interview, label each segment by microphone level: the subject when the lavalier channel is louder than the camera microphone, otherwise the interviewer. Decide per segment, not per word, and compare the louder of the lavalier channels against the camera microphone. For on-the-fly clips this does not work: label them by reading, and mark unsure segments as unsure. Anyone who is not an interviewee can be labelled "Interviewer".
+5. **Spot check.** List words the transcriber scored below 0.5 confidence, leaving out fillers, plus every name and figure, with timecodes. A phrase repeated several times in a row is often a transcriber stutter: re-run that passage before trusting it.
+6. **Build the transcript.** One corrected file per clip with words, times, speaker and start timecode, and one readable document covering every transcribed clip, interview and on-the-fly alike, with timecodes.
+7. **Load into FilmCraft.** Import the clips, set each clip's transcript, save the project to `4 Edits`. Details under "FilmCraft" below.
+
+Gate: the user confirms speaker names and answers the spot-check list.
+
+### Stage 4: Radio cut
+
+Run `interview-stringout` with the transcripts, the brief and the question list.
+
+- Target length: 50% over the stated runtime, unless the user gives a number. Editors cut by subtraction and want something to cut.
+- Strong bites that did not make the cut go in the bank at the end of the script.
+- Every bite's caption carries its clip and timecode, so stage 6 can cut from it.
+- Keep the bite data (the kept words per bite, per clip) in `_Claude/Script data/data-vN`. Stage 6 reads it.
+
+### Stage 5: Revise and learn
+
+- The user usually edits a downloaded copy of the script. If the edited file is not in the folder, ask them to attach it. Do not go looking twice.
+- Always build a clean version of the script for approval before assembling anything.
+- Keep `3 Scripts/<project> edit log.md`: every change in every pass, and the patterns seen. Changes the user makes in FilmCraft after stage 6 go in the same log.
+- When the script locks, the edit log becomes one entry in the stringout skill's calibration log, not one per round. A pattern becomes a rule there only after two films.
+
+### Stage 6: Assemble
+
+Goal: a FilmCraft sequence that matches the locked script, saved as a project the user opens.
+
+1. From the locked script's bite data, find each kept run of words in the clip's word timings. That gives one in and out per unbroken run, so a bite with internal cuts becomes several pieces.
+2. Handles: half a second before the first word and after the last word of each bite. At an internal join, at most two frames, and never past the midpoint to the neighbouring word.
+3. Build the sequence with the command-line tool, one piece at a time in script order. Do not add bite markers: they don't move with the user's edits and are not useful to a human.
+4. Check: piece count matches, and total length is the script length plus handles.
+5. Save to `4 Edits` with a version number, and move the project it replaces into `4 Edits/_OLD`. Tell the user the length, the piece count, and anything to listen for.
+
+Gate: the user watches it.
+
+### FilmCraft
+
+The command-line tool runs in the session's sandbox, and the app on the user's computer opens the result. Download the release that matches the app version and verify its checksum. If the sandbox resets between sessions, redo this each time (about a minute).
+
+```
+filmcraft-cli --project p.fcproj --save import <files>
+filmcraft-cli --project p.fcproj --save run script.jsonl
+filmcraft-cli --project p.fcproj inspect project
+filmcraft-cli commands        # list every command
+filmcraft-cli describe <id>   # parameters for one
+```
+
+A script is one command per line:
+
+```
+{"id":"clip.audioChannels","params":{"items":[1,2],"format":"mono"}}
+{"id":"file.newSequence","params":{"name":"Radio cut v3","fps":23.976,"width":3840,"height":2160,"video":1,"audio":4,"trackType":"Mono"}}
+{"id":"source.open","params":{"item":1}}
+{"id":"markers.markIn","params":{"seconds":1079.88,"target":"source"}}
+{"id":"markers.markOut","params":{"seconds":1085.54,"target":"source"}}
+{"id":"source.insert","params":{}}
+```
+
+`transcript.set` takes `{item, transcript:{language, speakers:[{name}], words:[{text,start,end,speaker}]}}`. Times inside the project file are in ticks: 254016000000 per second.
+
+Learned the hard way:
+- **Audio channels.** A camera clip with several audio channels imports as one stream. Set every clip to mono with `clip.audioChannels` before cutting, and make the sequence with one mono track per channel. Otherwise only one channel reaches the timeline. Muting channels is the user's call in the app.
+- **Reviewing the user's edit.** Never write into a project the user may have open; the app's next save overwrites it. Read their file, and save any changes as a new version. Bites they move to the end of the sequence after a gap are parked, not cut.
+- **Create sequences empty.** `file.newSequence` with `fromItem` drops the whole clip onto the timeline.
+- **Media paths.** The project file is JSON. Paths saved in the sandbox point at the sandbox: replace the sandbox prefix with the real path on the user's computer before saving to `4 Edits`.
+- **Import in batches.** Large camera files import at roughly 1 GB per second, and a sandbox call may be time-limited (three minutes in some setups). Background jobs die when the call ends.
+- **Codecs.** If the app shows "media unreadable", the build may not decode that camera's format. Ask whether the user has a build that does. The sandbox tool can still cut footage it cannot play, because cutting only needs timings.
+- Match the sequence frame rate and frame size to the footage.
+
+### Not proven yet
+
+- Multi-camera or separate-audio shoots. These need syncing first and nothing here does it.
+- Speaker labels on on-the-fly clips are by reading, unverified.
+- A paper edit in Open Filmmaker Toolkit as the review surface for stages 4 and 5.
+- Shorter versions cut from the same script.
+
+### Standing rules
+
+- Plain language. The user may not be a coder.
+- Say when something is wrong or could be better. Do not wait to be asked.
+- Subjects get a name key on screen, so the cut needs no self-introduction.
+- All finishing happens in FilmCraft.
