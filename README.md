@@ -50,10 +50,16 @@ Claude also needs access to your projects folder and your footage drive. In the 
 
 ## Install
 
-**Claude (web, desktop, mobile):**
-1. Download this repo as a ZIP (green **Code** button > **Download ZIP**).
-2. Unzip it. Inside `skills/`, zip each skill folder on its own (`film-project`, `video-creative-brief`, `shoot-prep`, `interview-stringout`).
-3. In Claude, go to Customize > Skills and upload each ZIP.
+**Claude (web, desktop, mobile):** download a skill below, then in Claude go to Customize > Skills and upload it. No unzipping needed.
+
+| Skill | Download |
+|---|---|
+| `film-project` | [film-project.zip](https://github.com/evillollive/speak-n-splice/raw/main/downloads/film-project.zip) |
+| `video-creative-brief` | [video-creative-brief.zip](https://github.com/evillollive/speak-n-splice/raw/main/downloads/video-creative-brief.zip) |
+| `shoot-prep` | [shoot-prep.zip](https://github.com/evillollive/speak-n-splice/raw/main/downloads/shoot-prep.zip) |
+| `interview-stringout` | [interview-stringout.zip](https://github.com/evillollive/speak-n-splice/raw/main/downloads/interview-stringout.zip) |
+
+These are always the latest version. To update a skill later, download it again and upload it over the old one.
 
 **Claude Code:** copy the folders inside `skills/` into `~/.claude/skills/`.
 
@@ -70,6 +76,7 @@ The first time, Claude asks where your projects folder is. After that it reads `
 ## What's in here
 
 ```
+downloads/                    ready-to-upload ZIP of each skill
 skills/
   film-project/
     SKILL.md                  folder layout, status and the six-stage doc workflow
