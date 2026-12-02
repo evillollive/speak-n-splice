@@ -77,7 +77,7 @@ Doc style means subject voice only. No narration, nothing invented, every quote 
 
 Never start a stage before the gate ahead of it is passed. Never skip the gate because the next step looks obvious. Work in small increments the user can review.
 
-If a called skill or app is not installed, say so and point the user to the requirements list in this skill's README. Do not improvise its job.
+If a called skill or app is not installed, say so and point the user to what this workflow needs: the skills `video-creative-brief`, `shoot-prep` and `interview-stringout`, plus Whisper Transcriber Suite (github.com/Milomilo777/whisper-transcriber-suite), FilmCraft, app and command-line tool at the same version (getartcraft.com/apps/filmcraft), and ffmpeg (ffmpeg.org). All the skills are at github.com/evillollive/speak-n-splice. Do not improvise its job.
 
 ### Start of every session
 

@@ -97,12 +97,44 @@ class ExtractAudioTest(unittest.TestCase):
         self.assertIn('no audio', line)
         self.assertEqual(list(out.iterdir()), [])
 
-    def test_missing_file_is_skipped_not_fatal(self):
+    def test_missing_file_is_skipped_but_reported(self):
         out = self.tmp / 'audio5'
         r = self.run_script(out, self.tmp / 'nope.mov', self.cam)
-        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.returncode, 1)  # so a batch with a missing file is noticed
         self.assertIn('Skipping', r.stderr)
+        self.assertEqual(len(list(out.iterdir())), 3)  # the good clip still extracted
+
+    def test_unreadable_file_is_not_called_silent(self):
+        bad = self.tmp / 'broken.mov'
+        bad.write_text('not a video')
+        out = self.tmp / 'audio7'
+        r = self.run_script(out, bad, self.cam)
+        self.assertEqual(r.returncode, 1)
+        line = next(l for l in r.stdout.splitlines() if l.startswith('broken'))
+        self.assertIn('unreadable', line)
+        self.assertNotIn('no audio', line)
         self.assertEqual(len(list(out.iterdir())), 3)
+
+    def test_same_clip_name_on_two_cards_is_not_overwritten(self):
+        # Cameras restart clip numbers on every card.
+        for card in ('card A', 'card B'):
+            (self.tmp / card).mkdir(exist_ok=True)
+            shutil.copy(self.cam, self.tmp / card / 'C0001.mov')
+        out = self.tmp / 'audio8'
+        r = self.run_script(out, self.tmp / 'card A' / 'C0001.mov',
+                            self.tmp / 'card B' / 'C0001.mov')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        names = sorted(p.name for p in out.iterdir())
+        self.assertEqual(len(names), 6)
+        self.assertIn('C0001_s1_ch1.flac', names)
+        self.assertIn('C0001_2_s1_ch1.flac', names)
+        self.assertIn('C0001_2', r.stdout)
+
+    def test_rerun_into_same_folder_overwrites_cleanly(self):
+        out = self.tmp / 'audio9'
+        self.assertEqual(self.run_script(out, self.cam).returncode, 0)
+        self.assertEqual(self.run_script(out, self.cam).returncode, 0)
+        self.assertEqual(len(list(out.iterdir())), 3)  # no _2 copies on a second run
 
     def test_usage_without_arguments(self):
         r = self.run_script(self.tmp / 'audio6')

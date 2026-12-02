@@ -151,6 +151,57 @@ class ScorePassTest(unittest.TestCase):
         self.assertEqual(s['shared'], 0)
         self.assertEqual((s['recall'], s['precision']), (0.0, 0.0))
 
+    # Word formatting and typography that real documents contain
+
+    def write_raw(self, name, paragraphs_xml):
+        path = self.tmp / name
+        doc = ('<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="%s"><w:body>%s'
+               '</w:body></w:document>' % (W, ''.join('<w:p>%s</w:p>' % p for p in paragraphs_xml)))
+        with zipfile.ZipFile(path, 'w') as z:
+            z.writestr('word/document.xml', doc)
+        return path
+
+    @staticmethod
+    def run_xml(text, rpr=''):
+        rpr = '<w:rPr>%s</w:rPr>' % rpr if rpr else ''
+        return '<w:r>%s<w:t xml:space="preserve">%s</w:t></w:r>' % (rpr, escape(text))
+
+    def test_strikethrough_switched_off_is_not_a_cut(self):
+        # Word writes <w:strike w:val="0"/> when strikethrough is turned off.
+        path = self.write_raw('off.docx', [
+            self.run_xml(TC1 + ' - 00:00:05:00'),
+            self.run_xml('\u201cHello ') + self.run_xml('there ', '<w:strike w:val="0"/>')
+            + self.run_xml('friend ', '<w:strike w:val="false"/>')
+            + self.run_xml('again\u201d', '<w:strike w:val="1"/>')])
+        edit = score_pass.parse_client_edit(path)
+        self.assertEqual(edit[TC1]['struck'], 'again\u201d')
+        self.assertEqual(edit[TC1]['kept'], '\u201cHello there friend ')
+
+    def test_double_strikethrough_is_a_cut(self):
+        path = self.write_raw('dstrike.docx', [
+            self.run_xml(TC1 + ' - 00:00:05:00'),
+            self.run_xml('\u201cHello ') + self.run_xml('there ', '<w:dstrike/>')
+            + self.run_xml('friend\u201d')])
+        self.assertEqual(score_pass.parse_client_edit(path)[TC1]['struck'], 'there ')
+
+    def test_curly_apostrophe_matches_straight(self):
+        blocks = {TC1: {'text': "I don't know why"}}
+        _, cut = score_pass.cut_sets(blocks, TC1, 'I don\u2019t know why')
+        self.assertEqual(cut, set())
+
+    def test_drop_frame_timecode(self):
+        m = score_pass.TC.match('00:00:01;00 - 00:00:05;12')
+        self.assertEqual(m.groups(), ('00:00:01;00', '00:00:05;12'))
+
+    def test_tabs_and_line_breaks_separate_words(self):
+        path = self.write_raw('tabs.docx', [
+            '<w:r><w:t>00:00:01:00</w:t><w:tab/><w:t>00:00:02:00</w:t></w:r>',
+            '<w:r><w:t>Speaker:</w:t></w:r>',
+            '<w:r><w:t>it was hard</w:t><w:br/><w:t>at first</w:t></w:r>'])
+        blocks = score_pass.parse_transcript(path)
+        self.assertEqual(blocks['00:00:01:00']['out'], '00:00:02:00')
+        self.assertEqual(blocks['00:00:01:00']['text'], 'it was hard at first')
+
     # Command line
 
     def test_cli_against_client(self):
@@ -191,6 +242,25 @@ class ScorePassTest(unittest.TestCase):
         b = self.write_run('b', {})
         out = self.run_script('--transcript', self.transcript, '--run', a, '--run', b)
         self.assertIn('a vs b: 1 and 0 bites, 0 placed in common', out)
+
+    def test_cli_reports_bites_missing_from_transcript(self):
+        run = self.write_run('run1', {TC1: BITE1, '09:09:09:09': 'From another interview'})
+        r = subprocess.run([sys.executable, str(SCRIPT), '--transcript', str(self.transcript),
+                            '--client', str(self.client), '--run', str(run)],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('1 bite(s)', r.stderr)
+        self.assertIn('09:09:09:09', r.stderr)
+
+    def test_cli_reads_curly_quotes_in_run_file(self):
+        path = self.tmp / 'utf8' / 'trims.json'
+        path.parent.mkdir()
+        trimmed = '\u201cI started the bakery in 2009 and it was really hard at first.\u201d'
+        path.write_bytes(json.dumps([{'tc_in': TC1, 'trimmed': trimmed}],
+                                    ensure_ascii=False).encode('utf-8'))
+        out = self.run_script('--transcript', self.transcript, '--client', self.client,
+                              '--run', path)
+        self.assertIn('100% | 100% |', out)
 
     def test_cli_empty_client_edit_fails_clearly(self):
         empty = self.tmp / 'empty.docx'
