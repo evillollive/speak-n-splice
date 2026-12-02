@@ -126,7 +126,7 @@ Apply in this order.
 
 1. **Kill the run-up.** Every bite starts on its strongest word.
    "The benefit of the tool is that it brings" → "The tool brings".
-   "So what I do is I use copilot" → "I use copilot".
+   "So what I do is I use the app" → "I use the app".
    "So what happens is, as a developer, you raise a pull request" → "You raise a pull request".
 2. **Kill filler.** So, essentially, actually, right now, basically, a little bit of, hopefully
    just, for example, I think, you know, sometimes, kind of, in order, which, and. Filler at the

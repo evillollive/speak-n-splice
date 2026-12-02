@@ -27,24 +27,21 @@ Footage never goes in the project folder. It stays on your local or external dri
 
 | # | Stage | Done by | You approve |
 |---|---|---|---|
-| 1 | Brief | `video-creative-brief` skill | The brief |
-| 2 | Shoot prep | `shoot-prep` skill | Question list and shot list |
-| 3 | Transcribe | this skill | Speaker names and spot-check list |
-| 4 | Radio cut | `interview-stringout` skill (included) | The script |
-| 5 | Revise | `interview-stringout` skill (included) | The locked script |
-| 6 | Assemble | this skill | The assembled sequence |
+| 1 | Brief | `video-creative-brief` | The brief |
+| 2 | Shoot prep | `shoot-prep` | Question list and shot list |
+| 3 | Transcribe | `film-project` | Speaker names and spot-check list |
+| 4 | Radio cut | `interview-stringout` | The script |
+| 5 | Revise | `interview-stringout` | The locked script |
+| 6 | Assemble | `film-project` | The assembled sequence |
 
 Doc style here means subject voice only: no narration, nothing invented, every quote verbatim.
 
 ## What you need
 
-Part 1 (folder layout and status) needs nothing extra. Part 2 (the doc workflow) uses the tools below. `interview-stringout` is included here. The brief and shoot-prep skills are coming soon, so until then stages 1 and 2 are done by hand.
+All four skills are in this repo. Part 1 of `film-project` (folder layout and status) needs nothing else. The doc workflow also uses these apps:
 
 | Tool | What it's for | Where to get it |
 |---|---|---|
-| `video-creative-brief` skill | Stage 1 | Coming soon |
-| `shoot-prep` skill | Stage 2 | Coming soon |
-| `interview-stringout` skill | Stages 4 and 5 | Included, in `skills/interview-stringout` |
 | Whisper Transcriber Suite | Stage 3 transcription | Free and open source ([listing](https://alternativeto.net/software/whisper-transcriber-suite/about/)) |
 | FilmCraft (app and command-line tool, same version) | Stages 3 and 6 | [getartcraft.com/apps/filmcraft](https://getartcraft.com/apps/filmcraft) |
 | ffmpeg | Pulling audio from camera files | [ffmpeg.org](https://ffmpeg.org) or `brew install ffmpeg` |
@@ -55,7 +52,7 @@ Claude also needs access to your projects folder and your footage drive. In the 
 
 **Claude (web, desktop, mobile):**
 1. Download this repo as a ZIP (green **Code** button > **Download ZIP**).
-2. Unzip it. Inside `skills/`, zip each skill folder you want on its own (`film-project`, `interview-stringout`).
+2. Unzip it. Inside `skills/`, zip each skill folder on its own (`film-project`, `video-creative-brief`, `shoot-prep`, `interview-stringout`).
 3. In Claude, go to Customize > Skills and upload each ZIP.
 
 **Claude Code:** copy the folders inside `skills/` into `~/.claude/skills/`.
@@ -77,11 +74,22 @@ skills/
   film-project/
     SKILL.md                  folder layout, status and the six-stage doc workflow
     scripts/extract-audio.sh  pulls every audio channel to its own 16 kHz mono FLAC and prints start timecodes
+  video-creative-brief/
+    SKILL.md                  interviews you and builds the creative brief as a Word doc
+  shoot-prep/
+    SKILL.md                  drafts the interview questions and a grouped shot list from the brief
+    prep-log-template.md      starting point for your own prep log
   interview-stringout/
     SKILL.md                         turns interview transcripts into a verbatim, trimmed radio cut
     scripts/score_pass.py            scores the skill's trims against your edit pass
     calibration-log-template.md      starting point for your own calibration log
 ```
+
+## Creative brief and shoot prep
+
+`video-creative-brief` reads your source material (prep calls, talks, past briefs), tells you what it already knows, then asks only what it needs and builds a formatted brief. It never invents story content: narrative questions, outline and interview topics come from your sources or from you.
+
+`shoot-prep` turns the approved brief into an interview question list (about 20% more questions than you need, so you can cut) and a shot list grouped by location and setup. When you cut the list, it logs what you changed and learns from it. The shot list half is new and hasn't been through a real shoot yet.
 
 ## Interview stringout
 
