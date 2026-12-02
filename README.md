@@ -1,5 +1,7 @@
 # Speak-n-Splice
 
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+
 A Claude skill (named `film-project` inside) for running film projects. It does two jobs:
 
 1. **Keeps every film project organized** (doc, narrative, branded) in one standard folder layout, with a `STATUS.md` file so Claude can pick up where you left off in any session.
@@ -78,4 +80,4 @@ film-project/
 
 ## License
 
-MIT. See `LICENSE`.
+AGPL-3.0-or-later. See [LICENSE](LICENSE).
