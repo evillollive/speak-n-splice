@@ -136,6 +136,18 @@ class ExtractAudioTest(unittest.TestCase):
         self.assertEqual(self.run_script(out, self.cam).returncode, 0)
         self.assertEqual(len(list(out.iterdir())), 3)  # no _2 copies on a second run
 
+    def test_recorder_wav(self):
+        # A synced shoot pulls audio from the recorder too (BWF WAV, no video).
+        wav = self.tmp / 'ZOOM0001.WAV'
+        ff('-f', 'lavfi', '-i', 'sine=frequency=440:sample_rate=48000:duration=1',
+           '-f', 'lavfi', '-i', 'sine=frequency=880:sample_rate=48000:duration=1',
+           '-filter_complex', 'amerge=inputs=2', '-c:a', 'pcm_s24le', '-write_bext', '1', str(wav))
+        out = self.tmp / 'audio10'
+        r = self.run_script(out, wav)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(sorted(p.name for p in out.iterdir()),
+                         ['ZOOM0001_s1_ch1.flac', 'ZOOM0001_s1_ch2.flac'])
+
     def test_usage_without_arguments(self):
         r = self.run_script(self.tmp / 'audio6')
         self.assertEqual(r.returncode, 1)
