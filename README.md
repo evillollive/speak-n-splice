@@ -1,6 +1,6 @@
-# film-project
+# Speak-n-Splice
 
-A Claude skill for running film projects. It does two jobs:
+A Claude skill (named `film-project` inside) for running film projects. It does two jobs:
 
 1. **Keeps every film project organized** (doc, narrative, branded) in one standard folder layout, with a `STATUS.md` file so Claude can pick up where you left off in any session.
 2. **Runs doc-style films from brief to assembled cut** in six stages, stopping for your approval after each one: brief, shoot prep, transcribe, radio cut, revise, assemble.
