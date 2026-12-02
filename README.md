@@ -42,7 +42,7 @@ All four skills are in this repo. Part 1 of `film-project` (folder layout and st
 
 | Tool | What it's for | Where to get it |
 |---|---|---|
-| Whisper Transcriber Suite | Stage 3 transcription | Free and open source ([listing](https://alternativeto.net/software/whisper-transcriber-suite/about/)) |
+| Whisper Transcriber Suite | Stage 3 transcription | [github.com/Milomilo777/whisper-transcriber-suite](https://github.com/Milomilo777/whisper-transcriber-suite) |
 | FilmCraft (app and command-line tool, same version) | Stages 3 and 6 | [getartcraft.com/apps/filmcraft](https://getartcraft.com/apps/filmcraft) |
 | ffmpeg | Pulling audio from camera files | [ffmpeg.org](https://ffmpeg.org) or `brew install ffmpeg` |
 
