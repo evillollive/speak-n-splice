@@ -77,7 +77,7 @@ Doc style means subject voice only. No narration, nothing invented, every quote 
 
 Never start a stage before the gate ahead of it is passed. Never skip the gate because the next step looks obvious. Work in small increments the user can review.
 
-If a called skill or app is not installed, say so and point the user to what this workflow needs: the skills `video-creative-brief`, `shoot-prep` and `interview-stringout`, plus Whisper Transcriber Suite (github.com/Milomilo777/whisper-transcriber-suite), FilmCraft, app and command-line tool at the same version (getartcraft.com/apps/filmcraft), and ffmpeg (ffmpeg.org). All the skills are at github.com/evillollive/speak-n-splice. Do not improvise its job.
+If a called skill or app is not installed, say so and point the user to what this workflow needs: the skills `video-creative-brief`, `shoot-prep` and `interview-stringout`, plus Pluralyze (github.com/evillollive/Pluralyze) for shoots with more than one camera or separate audio, Whisper Transcriber Suite (github.com/Milomilo777/whisper-transcriber-suite), FilmCraft, app and command-line tool at the same version (getartcraft.com/apps/filmcraft), and ffmpeg (ffmpeg.org). All the skills are at github.com/evillollive/speak-n-splice. Do not improvise its job.
 
 ### Start of every session
 
@@ -111,13 +111,14 @@ Run `shoot-prep`. It drafts more questions than needed so the user can cut, and 
 
 Goal: a word-level, speaker-labelled transcript on every clip that has talking, loaded onto the clips in a FilmCraft project.
 
+0. **Sync first, if needed.** If the interview had more than one camera, or audio was recorded separately, sync everything with Pluralyze (github.com/evillollive/Pluralyze) before anything else. Write its settings file for the shoot (media folder, day folders, camera folders, recorder folders, and each camera's audio offset: 0.0426 for DJI MP4s, 0 if unsure), run `python3 pluralyze/run.py <settings file>`, and read every day's report CSV for clock-only placements and other flags before going on. Spot-check a few claps with its `slatecheck.py`. It writes a FilmCraft project with a synced sequence per take, which replaces importing raw clips in step 7. Today it handles DJI cameras and BWF recorders (such as the Zoom H6), two cameras at a time. For any other setup, tell the user it is not supported yet rather than improvising a sync. On a synced shoot, pull audio from the recorder files as well as the cameras: the recorder usually holds the lavalier.
 1. **Pull audio.** For each camera file with talking, extract every audio channel to its own 16 kHz mono FLAC in `_Claude/Audio` with `scripts/extract-audio.sh` (in this skill's folder). The script also prints each clip's start timecode. This is fast: 18 clips of cinema-camera footage took about two minutes.
 2. **Pick what to transcribe.** For a sit-down interview, use the subject's lavalier channel. For on-the-fly clips, use a mix of the channels. Copy those files into `_Claude/Transcribe Inbox`.
 3. **Transcribe.** Whisper Transcriber Suite watches the inbox. The app must be open on the user's computer. Settings: JSON output on, per-word timestamps on, hotwords from the brief (names, products, jargon), speaker count set to the real number of people, never Auto. The app only picks up new files. Its settings window ignores background clicks, so changing settings needs the user or full control of the screen.
 4. **Label speakers.** Do not trust the app's speaker labels. For a sit-down interview, label each segment by microphone level: the subject when the lavalier channel is louder than the camera microphone, otherwise the interviewer. Decide per segment, not per word, and compare the louder of the lavalier channels against the camera microphone. For on-the-fly clips this does not work: label them by reading, and mark unsure segments as unsure. Anyone who is not an interviewee can be labelled "Interviewer".
 5. **Spot check.** List words the transcriber scored below 0.5 confidence, leaving out fillers, plus every name and figure, with timecodes. A phrase repeated several times in a row is often a transcriber stutter: re-run that passage before trusting it.
 6. **Build the transcript.** One corrected file per clip with words, times, speaker and start timecode, and one readable document covering every transcribed clip, interview and on-the-fly alike, with timecodes.
-7. **Load into FilmCraft.** Import the clips, set each clip's transcript, save the project to `4 Edits`. Details under "FilmCraft" below.
+7. **Load into FilmCraft.** Import the clips (or open Pluralyze's FilmCraft project on a synced shoot), set each clip's transcript, save the project to `4 Edits`. Details under "FilmCraft" below.
 
 Gate: the user confirms speaker names and answers the spot-check list.
 
