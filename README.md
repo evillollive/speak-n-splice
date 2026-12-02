@@ -36,15 +36,15 @@ Doc style here means subject voice only: no narration, nothing invented, every q
 
 ## What you need
 
-Part 1 (folder layout and status) needs nothing extra. Part 2 (the doc workflow) uses these:
+Part 1 (folder layout and status) needs nothing extra. Part 2 (the doc workflow) uses the tools below. The three companion skills aren't published yet, so for now Part 2 is a preview: you can read how it works, but stages 1, 2, 4 and 5 won't run without them.
 
 | Tool | What it's for | Where to get it |
 |---|---|---|
-| `video-creative-brief` skill | Stage 1 | TODO: link |
-| `shoot-prep` skill | Stage 2 | TODO: link |
-| `interview-stringout` skill | Stages 4 and 5 | TODO: link |
-| Whisper Transcriber Suite | Stage 3 transcription | TODO: link |
-| FilmCraft (app and command-line tool, same version) | Stages 3 and 6 | TODO: link |
+| `video-creative-brief` skill | Stage 1 | Not public yet |
+| `shoot-prep` skill | Stage 2 | Not public yet |
+| `interview-stringout` skill | Stages 4 and 5 | Not public yet |
+| Whisper Transcriber Suite | Stage 3 transcription | Free and open source ([listing](https://alternativeto.net/software/whisper-transcriber-suite/about/)) |
+| FilmCraft (app and command-line tool, same version) | Stages 3 and 6 | [getartcraft.com/apps/filmcraft](https://getartcraft.com/apps/filmcraft) |
 | ffmpeg | Pulling audio from camera files | [ffmpeg.org](https://ffmpeg.org) or `brew install ffmpeg` |
 
 Claude also needs access to your projects folder and your footage drive. In the Claude desktop app, add both as connected folders.
