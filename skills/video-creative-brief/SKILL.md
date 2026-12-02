@@ -1,6 +1,6 @@
 ---
 name: "video-creative-brief"
-description: "Create a video creative brief as a formatted Word doc"
+description: "Write a video creative brief as a formatted Word doc: reads your sources (prep calls, talks, past briefs), asks only what they do not answer, and never invents story content. Use whenever the user says creative brief, starts a new video, film or doc project, or wants notes or a call turned into a brief. Stage 1 of the doc workflow in film-project."
 ---
 
 # Role

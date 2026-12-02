@@ -99,7 +99,10 @@ def score(blocks, ref, run, ref_name, run_name):
         rows.append((tc, len(st), len(rcut), len(ucut), tp))
     rec = TP / (TP + FN) if TP + FN else 0.0
     pre = TP / (TP + FP) if TP + FP else 0.0
-    return {'shared': len(rows), 'recall': rec, 'precision': pre,
+    # Shared cuts over every word either side cut. Symmetric, so it suits two
+    # runs where neither is the reference.
+    agree = TP / (TP + FP + FN) if TP + FP + FN else 0.0
+    return {'shared': len(rows), 'recall': rec, 'precision': pre, 'agreement': agree,
             'ref_cut': TP + FN, 'run_cut': TP + FP, 'rows': rows,
             'ref': ref_name, 'run': run_name}
 
@@ -136,11 +139,13 @@ def main():
         for p, r, n in runs[1:]:
             s = score(blocks, base[1], r, base[0], p)
             ov = set(base[1]) & set(r)
+            smaller = min(base[2], n)
             print('- %s vs %s: %d and %d bites, %d placed in common (%.0f%% of the smaller run); '
                   'on shared bites the two trims agree on %.0f%% of cuts'
                   % (base[0].split("/")[-2] if "/" in base[0] else base[0],
                      p.split("/")[-2] if "/" in p else p,
-                     base[2], n, len(ov), 100*len(ov)/min(base[2], n), 100*s['precision']))
+                     base[2], n, len(ov), 100*len(ov)/smaller if smaller else 0,
+                     100*s['agreement']))
 
 if __name__ == '__main__':
     main()
