@@ -19,9 +19,19 @@ jobs:
         run: python3 tools/build_zips.py --check
 
       - name: Install ffmpeg
+        timeout-minutes: 5
         run: |
+          # GitHub's runners fetch Ubuntu packages from a nearby mirror that can
+          # slow to a crawl (it once took 10 minutes and timed out). Use Ubuntu's
+          # main servers instead. Same packages, same ffmpeg version.
+          for f in /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list; do
+            if [ -f "$f" ]; then
+              sudo sed -i 's|mirror+file:/etc/apt/apt-mirrors.txt|http://archive.ubuntu.com/ubuntu/|g' "$f"
+            fi
+          done
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg
+          ffmpeg -version | head -n1
 
       - name: Script tests
         env:

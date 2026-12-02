@@ -185,7 +185,6 @@ Learned the hard way:
 
 ### Not proven yet
 
-- Multi-camera or separate-audio shoots. These need syncing first and nothing here does it.
 - Speaker labels on on-the-fly clips are by reading, unverified.
 - A paper edit in Open Filmmaker Toolkit as the review surface for stages 4 and 5.
 - Shorter versions cut from the same script.
