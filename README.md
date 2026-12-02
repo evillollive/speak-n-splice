@@ -77,6 +77,8 @@ The first time, Claude asks where your projects folder is. After that it reads `
 
 ```
 downloads/                    ready-to-upload ZIP of each skill
+tools/build_zips.py           rebuilds the ZIPs from skills/ (run it after changing a skill)
+tests/                        tests for the two scripts below
 skills/
   film-project/
     SKILL.md                  folder layout, status and the six-stage doc workflow
@@ -105,6 +107,17 @@ Give it interview transcripts, a brief and a target runtime. It pulls selects, t
 It learns from you. After each edit pass you make on its document, it scores how close its trims were to yours and logs the differences. A pattern becomes a rule only after it shows up on two different films.
 
 Keep your calibration log outside the skill folder (copy `calibration-log-template.md` somewhere of your own), so skill updates never overwrite it.
+
+## Changing a skill
+
+Edit the files under `skills/`, then rebuild the downloads and run the tests:
+
+```
+python3 tools/build_zips.py
+python3 -m unittest discover -s tests
+```
+
+The tests need Python 3 and ffmpeg. GitHub runs the same checks on every pull request.
 
 ## License
 
