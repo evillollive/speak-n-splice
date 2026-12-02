@@ -7,7 +7,7 @@ A set of Claude skills for documentary-style filmmaking. The main one, `film-pro
 1. **Keeps every film project organized** (doc, narrative, branded) in one standard folder layout, with a `STATUS.md` file so Claude can pick up where you left off in any session.
 2. **Runs doc-style films from brief to assembled cut** in six stages, stopping for your approval after each one: brief, shoot prep, transcribe, radio cut, revise, assemble.
 
-> **Early days.** This works on real projects, but it has only been proven on single-camera interview shoots. See "Not proven yet" in `SKILL.md`. Feedback and issues welcome.
+> **Early days.** This works on real projects, including multi-camera interview shoots. A few parts are still unproven: see "Not proven yet" in `skills/film-project/SKILL.md`. Feedback and issues welcome.
 
 ## The folder layout
 

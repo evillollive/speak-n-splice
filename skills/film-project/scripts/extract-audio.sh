@@ -4,6 +4,11 @@
 #
 # Usage: extract-audio.sh <output folder> <camera file> [camera file ...]
 # Output: <output folder>/<clip name>_s<stream>_ch<channel>.flac
+#   Cameras reuse clip names across cards (two C0001.MP4 files, for example).
+#   When a name repeats in one run, later clips get _2, _3 ... added so nothing
+#   is overwritten, and the table shows the name used.
+# Exit status: 0 if every file was read, 1 if any was missing or unreadable
+#   (the rest are still processed).
 # Needs: ffmpeg and ffprobe on the PATH.
 
 set -euo pipefail
@@ -22,12 +27,31 @@ mkdir -p "$out"
 
 printf "%-40s %-14s %s\n" "CLIP" "START TC" "FILES"
 
+failed=0
+used=$'\n'   # clip names used so far in this run, one per line
+
 for src in "$@"; do
   if [ ! -f "$src" ]; then
     echo "Skipping $src (not found)" >&2
+    failed=1
     continue
   fi
-  name="$(basename "${src%.*}")"
+  if ! ffprobe -v error -show_entries format=format_name -of csv=p=0 "$src" >/dev/null 2>&1; then
+    printf "%-40s %-14s %s\n" "$(basename "$src")" "-" "unreadable, skipped"
+    echo "Skipping $src (ffmpeg can't read it)" >&2
+    failed=1
+    continue
+  fi
+
+  base="$(basename "${src%.*}")"
+  name="$base"; n=2
+  while case "$used" in *$'\n'"$name"$'\n'*) true;; *) false;; esac; do
+    name="${base}_$n"; n=$((n+1))
+  done
+  used="$used$name"$'\n'
+  if [ "$name" != "$base" ]; then
+    echo "Note: a clip named $base was already extracted; $src saved as $name" >&2
+  fi
 
   # Start timecode: stream tag first, then container tag, else unknown.
   tc="$(ffprobe -v error -select_streams v:0 -show_entries stream_tags=timecode \
@@ -62,3 +86,5 @@ for src in "$@"; do
   done
   printf "%-40s %-14s %s\n" "$name" "$tc" "$count channel file(s)"
 done
+
+exit "$failed"

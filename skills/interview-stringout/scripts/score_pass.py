@@ -24,17 +24,42 @@ import zipfile
 
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 NS = {'w': W}
-TC = re.compile(r'^(\d\d:\d\d:\d\d:\d\d)\s*[-–]\s*(\d\d:\d\d:\d\d:\d\d)')
+# Timecode in, then out. The last separator may be ';' (drop-frame), and the
+# in and out may be split by a dash, an en dash or just a space or tab.
+_T = r'\d\d:\d\d:\d\d[:;]\d\d'
+TC = re.compile(r'^(%s)\s*(?:[-\u2013]\s*)?(%s)' % (_T, _T))
+
+_OFF = {'0', 'false', 'off', 'none'}
+
+def _struck(rPr):
+    """True if a run's formatting has single or double strikethrough turned on.
+    Word writes <w:strike w:val="0"/> when strikethrough is switched off, so the
+    element being there is not enough."""
+    if rPr is None: return False
+    for tag in ('strike', 'dstrike'):
+        el = rPr.find('w:' + tag, NS)
+        if el is not None and el.get('{%s}val' % W, 'true').lower() not in _OFF:
+            return True
+    return False
+
+def _run_text(r):
+    """A run's text in order. Tabs and line breaks count as spaces, so words on
+    either side of them don't fuse into one."""
+    out = []
+    for n in r:
+        tag = n.tag.rsplit('}', 1)[-1]
+        if tag == 't': out.append(n.text or '')
+        elif tag in ('tab', 'br', 'cr'): out.append(' ')
+    return ''.join(out)
 
 def _paras(path):
     root = ET.fromstring(zipfile.ZipFile(path).read('word/document.xml'))
     for p in root.iter('{%s}p' % W):
         runs = []
         for r in p.iter('{%s}r' % W):
-            t = ''.join(n.text or '' for n in r.iter('{%s}t' % W))
+            t = _run_text(r)
             if not t: continue
-            rPr = r.find('w:rPr', NS)
-            runs.append({'t': t, 'struck': rPr is not None and rPr.find('w:strike', NS) is not None})
+            runs.append({'t': t, 'struck': _struck(r.find('w:rPr', NS))})
         if runs: yield runs
 
 def parse_transcript(path):
@@ -72,6 +97,8 @@ def parse_client_edit(path):
     return out
 
 def toks(s):
+    # Curly apostrophes count as straight ones: Word turns don't into don\u2019t.
+    s = re.sub(r'[\u2018\u2019\u02bc]', "'", s)
     s = re.sub(r'[\[\]\u201c\u201d\u2026]', '', s)
     return [w for w in re.sub(r"[^\w\s']", ' ', s.lower()).split() if w]
 
@@ -107,7 +134,8 @@ def score(blocks, ref, run, ref_name, run_name):
             'ref': ref_name, 'run': run_name}
 
 def load_run(path):
-    d = json.load(open(path))
+    with open(path, encoding='utf-8') as f:
+        d = json.load(f)
     return {x['tc_in']: x['trimmed'] for x in d}, len(d)
 
 def main():
@@ -129,6 +157,10 @@ def main():
         ref = {k: v['kept'] for k, v in parse_client_edit(a.client).items() if k not in park}
         if not ref: sys.exit('no bites parsed from the client edit: check the document')
         for p, r, n in runs:
+            missing = [tc for tc in r if tc not in blocks]
+            if missing:
+                print('note: %d bite(s) in %s are not in the transcript and were not scored: %s'
+                      % (len(missing), p, ', '.join(sorted(missing))), file=sys.stderr)
             s = score(blocks, ref, r, 'client', p)
             print('| %s | %d | %d | %.0f%% | %.0f%% | %d vs client %d |'
                   % (p, n, s['shared'], 100*s['recall'], 100*s['precision'], s['run_cut'], s['ref_cut']))
