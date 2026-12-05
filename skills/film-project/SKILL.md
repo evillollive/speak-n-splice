@@ -1,6 +1,6 @@
 ---
 name: film-project
-description: Set up, organize or resume any film project (doc, narrative, branded) in a standard folder layout, and run doc-style films from brief to assembled cut in FilmCraft in six gated stages.
+description: Set up, organize or resume any film project (doc, narrative, branded) in a standard folder layout, and run doc-style films in FilmCraft in seven gated stages, from brief through rough cut, client notes, alternate versions and short cuts.
 ---
 
 # Film project
@@ -59,7 +59,7 @@ List what's there, propose where each item goes in a short table, get a yes, the
 
 # Part 2: Doc-style films
 
-This part runs a doc-style video project in six stages and stops for the user's approval after each one. It is thin on purpose: the craft lives in the skills it calls. It holds the order, the gates, and the two technical steps no other skill owns (transcribe and assemble).
+This part runs a doc-style video project in seven stages and stops for the user's approval after each one. It is thin on purpose: the craft lives in the skills it calls. It holds the order, the gates, and the two technical steps no other skill owns (transcribe and assemble).
 
 Doc style means subject voice only. No narration, nothing invented, every quote verbatim.
 

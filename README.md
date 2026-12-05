@@ -5,7 +5,7 @@
 A set of Claude skills for documentary-style filmmaking. The main one, `film-project`, does two jobs:
 
 1. **Keeps every film project organized** (doc, narrative, branded) in one standard folder layout, with a `STATUS.md` file so Claude can pick up where you left off in any session.
-2. **Runs doc-style films from brief to assembled cut** in six stages, stopping for your approval after each one: brief, shoot prep, transcribe, radio cut, revise, assemble.
+2. **Runs doc-style films from brief to rough cut** in seven stages, stopping for your approval after each one: brief, shoot prep, transcribe, radio cut, revise, assemble, rough cut and client notes. At every stage it gives you editor's notes on what you hand back.
 
 > **Early days.** This works on real projects, including multi-camera interview shoots. A few parts are still unproven: see "Not proven yet" in `skills/film-project/SKILL.md`. Feedback and issues welcome.
 
@@ -23,7 +23,7 @@ A set of Claude skills for documentary-style filmmaking. The main one, `film-pro
 
 Footage never goes in the project folder. It stays on your local or external drive.
 
-## The six stages (doc-style films)
+## The seven stages (doc-style films)
 
 | # | Stage | Done by | You approve |
 |---|---|---|---|
@@ -33,6 +33,7 @@ Footage never goes in the project folder. It stays on your local or external dri
 | 4 | Radio cut | `interview-stringout` | The script |
 | 5 | Revise | `interview-stringout` | The locked script |
 | 6 | Assemble | `film-project` | The assembled sequence |
+| 7 | Rough cut and client notes | `film-project` | Each new version, alternate versions and short cuts |
 
 Doc style here means subject voice only: no narration, nothing invented, every quote verbatim.
 
@@ -82,7 +83,7 @@ tools/build_zips.py           rebuilds the ZIPs from skills/ (run it after chang
 tests/                        tests for the two scripts below
 skills/
   film-project/
-    SKILL.md                  folder layout, status and the six-stage doc workflow
+    SKILL.md                  folder layout, status and the seven-stage doc workflow
     scripts/extract-audio.sh  pulls every audio channel to its own 16 kHz mono FLAC and prints start timecodes
   video-creative-brief/
     SKILL.md                  interviews you and builds the creative brief as a Word doc
