@@ -73,9 +73,12 @@ Doc style means subject voice only. No narration, nothing invented, every quote 
 | 4 | Radio cut | `interview-stringout` | The script, after as many rounds as it takes |
 | 5 | Revise and learn | `interview-stringout` | The locked script |
 | 6 | Assemble | this skill | The assembled sequence |
-| 7+ | Later: b-roll selection, color, sound | not built | |
+| 7 | Rough cut and client notes | this skill | Each new version |
+| 8+ | Later: b-roll selection, color, sound | not built | |
 
 Never start a stage before the gate ahead of it is passed. Never skip the gate because the next step looks obvious. Work in small increments the user can review.
+
+**Editor's notes at every gate.** When the user hands back a stage (brief, questions, radio cut, assembly, each cut version), review it like a seasoned editor and give notes, not just a summary. First say briefly what they kept, changed, moved or added. Then give numbered notes, each one specific and checkable with a timecode or line: music edits that no longer land after a reorder, audio gaps or dropouts, lines that end mid-thought, leftover partial words, pacing, redundancy, guardrail risks (branding, screens, identifying details) and anything needing clearance. Say plainly when something is fine. Keep it short, and log the notes in the edit log.
 
 If a called skill or app is not installed, say so and point the user to what this workflow needs: the skills `video-creative-brief`, `shoot-prep` and `interview-stringout`, plus Pluralyze (github.com/evillollive/Pluralyze) for shoots with more than one camera or separate audio, Whisper Transcriber Suite (github.com/Milomilo777/whisper-transcriber-suite), FilmCraft, app and command-line tool at the same version (getartcraft.com/apps/filmcraft), and ffmpeg (ffmpeg.org). All the skills are at github.com/evillollive/speak-n-splice. Do not improvise its job.
 
@@ -150,6 +153,28 @@ Goal: a FilmCraft sequence that matches the locked script, saved as a project th
 
 Gate: the user watches it.
 
+### Stage 7: Rough cut and client notes
+
+The user cuts in FilmCraft from the assembly. Claude reviews each version they save and turns client notes into alternate versions.
+
+**Reviewing a version.** Read the saved project (never the open one; say which save date you read). Compare it with the previous version bite by bite: bites added, cut, moved, brought back from Parked, lines pulled fresh from the transcript, trims. List the b-roll, music, stock and graphics added, and how much of the b-roll came from Claude's selects. Pull one frame from every b-roll shot, make a contact sheet, and check it against the subject's guardrails and anything that needs clearance (branding, artwork, stock licences). Log the pass in the edit log.
+
+**Client notes.** Answer each note with concrete options built from the cut, the Parked bites and the bank, with timings. Give a view on which is stronger and why. When a note suggests a different structure, offer it as an alternate version rather than replacing the user's cut.
+
+**Building alternate versions.** Duplicate the user's sequence for each version, so their cut stays untouched:
+1. Mark section boundaries at the start of bites (timeline seconds, snapped to frames).
+2. Razor the dialogue, b-roll and nat-sound tracks at those boundaries with `timeline.razor` per track. Leave the music tracks alone: say the music needs re-cutting.
+3. Move every clip on those tracks in one `timeline.move` far past the end, then a second `timeline.move` to its section's new position. Two steps avoid collisions.
+4. New picture ideas (say, shots that put a theme on screen earlier) go on a new track above, labelled, so the user can delete the track to undo them.
+5. Check: no overlaps on any track, length unchanged, dialogue in the new order.
+Name versions `<film> v. 2a (what changed)`. Update STATUS.md and the edit log.
+
+**Getting new sequences into the user's project.** FilmCraft cannot import another `.fcproj` ("unrecognised format"), AAF import does not bring sequences across, and the command line can only drive the live app through a local port the sandbox cannot reach. So: ask the user to save and close the project; check the source sequence is the one you built from; back up their file to `_Claude/Claude outputs`; add the sequences to their file; write it back under the same name; tell them to reopen it. Never write into a project while it is open.
+
+**Alternate versions.** When a note or an idea could go more than one way, build each way as its own sequence (`v. 2a`, `v. 2b`) rather than describing the options. Two or three at most, each changing one clear thing, named for what it changes.
+
+**Short cuts.** Once a main edit exists, build short versions straight in FilmCraft, not as scripts: the user would rather watch them. Make three, differing mostly in how they open (an idea in the subject's words, the strongest line as a cold open, the robot or product in action first). Use only bites and b-roll from the main edit, moved as whole sections the same way as alternate versions, and add little or nothing new. Keep the client's must-have lines in all three. Aim for the stated length (about 90 seconds for social), end on the end card, leave music out and say so. Name them `<film> short 1 (what opens it)`. A script first is only for before a main edit exists, or when the user asks for one.
+
 ### FilmCraft
 
 The command-line tool runs in the session's sandbox, and the app on the user's computer opens the result. Download the release that matches the app version and verify its checksum. If the sandbox resets between sessions, redo this each time (about a minute).
@@ -188,7 +213,6 @@ Learned the hard way:
 
 - Speaker labels on on-the-fly clips are by reading, unverified.
 - A paper edit in Open Filmmaker Toolkit as the review surface for stages 4 and 5.
-- Shorter versions cut from the same script.
 
 ### Standing rules
 
