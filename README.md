@@ -5,7 +5,7 @@
 A set of Claude skills for documentary-style filmmaking. The main one, `film-project`, does two jobs:
 
 1. **Keeps every film project organized** (doc, narrative, branded) in one standard folder layout, with a `STATUS.md` file so Claude can pick up where you left off in any session.
-2. **Runs doc-style films from brief to rough cut** in seven stages, stopping for your approval after each one: brief, shoot prep, transcribe, radio cut, revise, assemble, rough cut and client notes. At every stage it gives you editor's notes on what you hand back.
+2. **Runs doc-style films from brief to rough cut** in eight stages, stopping for your approval after each one: brief, shoot prep, transcribe, radio cut, revise, assemble, rough cut and client notes, and color. At every stage it gives you editor's notes on what you hand back.
 
 > **Early days.** This works on real projects, including multi-camera interview shoots. A few parts are still unproven: see "Not proven yet" in `skills/film-project/SKILL.md`. Feedback and issues welcome.
 
@@ -23,7 +23,7 @@ A set of Claude skills for documentary-style filmmaking. The main one, `film-pro
 
 Footage never goes in the project folder. It stays on your local or external drive.
 
-## The seven stages (doc-style films)
+## The eight stages (doc-style films)
 
 | # | Stage | Done by | You approve |
 |---|---|---|---|
@@ -34,6 +34,7 @@ Footage never goes in the project folder. It stays on your local or external dri
 | 5 | Revise | `interview-stringout` | The locked script |
 | 6 | Assemble | `film-project` | The assembled sequence |
 | 7 | Rough cut and client notes | `film-project` | Each new version, alternate versions and short cuts |
+| 8 | Color | `film-project` | Each grading pass, shot by shot, on a review page with a note box per shot |
 
 Doc style here means subject voice only: no narration, nothing invented, every quote verbatim.
 
@@ -83,8 +84,11 @@ tools/build_zips.py           rebuilds the ZIPs from skills/ (run it after chang
 tests/                        tests for the two scripts below
 skills/
   film-project/
-    SKILL.md                  folder layout, status and the seven-stage doc workflow
+    SKILL.md                  folder layout, status and the eight-stage doc workflow
     scripts/extract-audio.sh  pulls every audio channel to its own 16 kHz mono FLAC and prints start timecodes
+    color/grading.md          how to grade in FilmCraft pass by pass, and the user's color taste
+    color/review-page.html    review page template: stills per shot, Looks good / Needs work, notes
+    color/manifest-example.json  sample shot list for the review page
   video-creative-brief/
     SKILL.md                  interviews you and builds the creative brief as a Word doc
   shoot-prep/
