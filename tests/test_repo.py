@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = sorted(p for p in (ROOT / 'skills').iterdir() if p.is_dir())
-TEXT_SUFFIXES = {'.md', '.py', '.sh', '.yml', '.yaml', '.txt'}
+TEXT_SUFFIXES = {'.md', '.py', '.sh', '.yml', '.yaml', '.txt', '.html', '.json'}
 
 
 def front_matter(skill_md):
@@ -49,7 +49,7 @@ class SkillFilesTest(unittest.TestCase):
         # A skill is uploaded on its own, so everything it points to must be inside it.
         for skill in SKILLS:
             text = (skill / 'SKILL.md').read_text(encoding='utf-8')
-            for ref in re.findall(r'`([\w./-]+\.(?:py|sh|md|json))`', text):
+            for ref in re.findall(r'`([\w./-]+\.(?:py|sh|md|json|html))`', text):
                 if '/' not in ref and not ref.endswith('-template.md'):
                     continue
                 with self.subTest(skill=skill.name, ref=ref):
@@ -110,7 +110,7 @@ class ReadmeAndZipsTest(unittest.TestCase):
 
     def test_files_listed_in_whats_in_here_exist(self):
         section = self.readme.split('## What\'s in here', 1)[1].split('```')[1]
-        for name in re.findall(r'([\w-]+\.(?:md|py|sh))', section):
+        for name in re.findall(r'([\w-]+\.(?:md|py|sh|html))', section):
             with self.subTest(name=name):
                 self.assertTrue(list(ROOT.glob('**/' + name)), '%s is listed but missing' % name)
 

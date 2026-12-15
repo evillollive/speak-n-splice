@@ -1,6 +1,6 @@
 ---
 name: film-project
-description: Set up, organize or resume any film project (doc, narrative, branded) in a standard folder layout, and run doc-style films in FilmCraft in seven gated stages, from brief through rough cut, client notes, alternate versions and short cuts.
+description: Set up, organize or resume any film project (doc, narrative, branded) in a standard folder layout, and run doc-style films in FilmCraft in eight gated stages, from brief through rough cut, client notes, alternate versions, short cuts and color.
 ---
 
 # Film project
@@ -59,7 +59,7 @@ List what's there, propose where each item goes in a short table, get a yes, the
 
 # Part 2: Doc-style films
 
-This part runs a doc-style video project in seven stages and stops for the user's approval after each one. It is thin on purpose: the craft lives in the skills it calls. It holds the order, the gates, and the two technical steps no other skill owns (transcribe and assemble).
+This part runs a doc-style video project in eight stages and stops for the user's approval after each one. It is thin on purpose: the craft lives in the skills it calls. It holds the order, the gates, and the technical steps no other skill owns (transcribe, assemble and color).
 
 Doc style means subject voice only. No narration, nothing invented, every quote verbatim.
 
@@ -74,7 +74,8 @@ Doc style means subject voice only. No narration, nothing invented, every quote 
 | 5 | Revise and learn | `interview-stringout` | The locked script |
 | 6 | Assemble | this skill | The assembled sequence |
 | 7 | Rough cut and client notes | this skill | Each new version |
-| 8+ | Later: b-roll selection, color, sound | not built | |
+| 8 | Color | this skill, `color/grading.md` | Each pass, shot by shot, on the review page |
+| 9+ | Later: b-roll selection, sound | not built | |
 
 Never start a stage before the gate ahead of it is passed. Never skip the gate because the next step looks obvious. Work in small increments the user can review.
 
@@ -169,13 +170,17 @@ The user cuts in FilmCraft from the assembly. Claude reviews each version they s
 5. Check: no overlaps on any track, length unchanged, dialogue in the new order.
 Name versions `<film> v. 2a (what changed)`. Update STATUS.md and the edit log.
 
-**Getting new sequences into the user's project.** FilmCraft cannot import another `.fcproj` ("unrecognised format"), AAF import does not bring sequences across, and the command line can only drive the live app through a local port the sandbox cannot reach. So: ask the user to save and close the project; check the source sequence is the one you built from; back up their file to `_Claude/Claude outputs`; add the sequences to their file; write it back under the same name; tell them to reopen it. Never write into a project while it is open.
+**Getting new sequences into the user's project.** FilmCraft cannot import another `.fcproj` ("unrecognised format"), AAF import does not bring sequences across, and the command line can only drive the live app through a local port on the user's Mac, which needs a session running there (see `color/grading.md`). So, from the sandbox: ask the user to save and close the project; check the source sequence is the one you built from; back up their file to `_Claude/Claude outputs`; add the sequences to their file; write it back under the same name; tell them to reopen it. Never write into a project while it is open.
 
 **Alternate versions.** When a note or an idea could go more than one way, build each way as its own sequence (`v. 2a`, `v. 2b`) rather than describing the options. Two or three at most, each changing one clear thing, named for what it changes.
 
 **Short cuts.** Once a main edit exists, build short versions straight in FilmCraft, not as scripts: the user would rather watch them. Make three, differing mostly in how they open (an idea in the subject's words, the strongest line as a cold open, the robot or product in action first). Use only bites and b-roll from the main edit, moved as whole sections the same way as alternate versions, and add little or nothing new. Keep the client's must-have lines in all three. Aim for the stated length (about 90 seconds for social), end on the end card, leave music out and say so. Name them `<film> short 1 (what opens it)`. A script first is only for before a main edit exists, or when the user asks for one.
 
 **Sound handoff (AAF for audio post).** Before the AAF goes to the audio house, check that every stereo source came out stereo. Music, sound effects and logo stings are usually stereo. Put them on stereo tracks in the sequence, not on a mono dialogue track. If the AAF is made in another app (for example DaVinci Resolve), that app can turn stereo clips into mono files that hold only the left channel. Run `ffprobe` on every exported media file for music and effects and confirm it shows 2 channels. If any came out mono, rebuild them in stereo from the originals: same file names, same length (handles included), resampled to the session rate, with the left channel checked against the mono file. Add full-length stereo stems that start at 00:00:00:00 and a README with each cue's in and out timecode. Put them in a folder of their own for the user to share. Send nothing to the audio house without the user's go-ahead.
+
+### Stage 8: Color
+
+Goal: a graded copy of the locked cut, approved shot by shot by the user. Follow `color/grading.md`: grade in a `<film> COLOR` copy through the app's control channel from a session on the user's Mac, back up before every pass, and send each pass as a review page built from `color/review-page.html` so the user can mark each shot and leave notes. Start from the user's taste listed there.
 
 ### FilmCraft
 

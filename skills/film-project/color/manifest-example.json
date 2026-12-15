@@ -1,0 +1,41 @@
+{
+  "title": "My Film color: pass 2",
+  "intro": "Mark each open shot Looks good or Needs work, and leave a note if it needs work. Approved shots show their final image only.",
+  "pass": 2,
+  "tag_filter": "Whites touched up",
+  "shots": [
+    {
+      "clip": 17,
+      "camera": "DJI Ronin 4D (D-Log)",
+      "file": "RONIN_0417.MOV",
+      "track": "V1",
+      "tc_in": "00:00:41:12",
+      "tc_out": "00:00:44:03",
+      "status": "open",
+      "grader_note": "Lifted mids and highlights, blacks held. Whites neutralized to match shot 16.",
+      "images": [
+        {"src": "review/before_017.jpg", "label": "Before"},
+        {"src": "review/pass1_017.jpg", "label": "Pass 1"},
+        {"src": "review/pass2_017.jpg", "label": "Pass 2"}
+      ]
+    },
+    {
+      "clip": 18,
+      "camera": "Canon C500 (Canon Log 2)",
+      "file": "A001C018.MXF",
+      "track": "V1",
+      "tc_in": "00:00:44:03",
+      "tc_out": "00:00:47:20",
+      "status": "approved",
+      "tag": "Whites touched up",
+      "images": [{"src": "review/pass2_018.jpg", "label": "Approved"}]
+    },
+    {
+      "clip": 3,
+      "camera": "Stock",
+      "file": "logo_sting.mov",
+      "status": "approved",
+      "no_still": "Approved. No still: this shot is covered by V2 in the cut."
+    }
+  ]
+}
