@@ -138,7 +138,7 @@ python3 tools/build_zips.py
 python3 -m unittest discover -s tests
 ```
 
-The tests need Python 3 and ffmpeg. GitHub runs the same checks on every pull request.
+The tests need Python 3, ffmpeg and PyYAML. GitHub runs the same checks on every pull request.
 
 If you changed how a skill behaves, also run its sample jobs. They use your own Claude plan, so GitHub doesn't run them. See [evals/README.md](evals/README.md).
 
