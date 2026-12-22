@@ -43,13 +43,15 @@ The manifest (see `manifest-example.json`):
 | `tag` | Optional short label, such as "Whites touched up" |
 | `no_still` | Optional text for a shot with no still (for example one hidden under a higher track) |
 
-## The user's taste (defaults until told otherwise)
+## Defaults, and the user's taste
 
-- **Whites match cut to cut.** This mattered more than anything else. Neutralize whites fully; a partial move (about 40% of the way) was not enough. Check each shot against the shots on either side.
-- **Leave the main interview alone** if it already looks right. On the last film the ungraded interview angle was preferred ("before was better"), slightly cool whites included.
-- **B-roll tends to read dark.** Lift it.
-- **Blacks stay dark.** Never lift them, and never crush them either. Brighten with mids and highlights while holding the black point.
-- **No oversaturation.** Pull color out of bright whites and highlights when they pick up a tint.
-- **Cyan windows:** take the cyan out of window light with an HSL key, not a global change.
+Read the Color section of the user's `Film preferences.md` first. It wins over everything here. When the user's notes on a pass show a standing preference, add it there, not here.
+
+- **Whites match cut to cut.** Viewers notice this most. Neutralize whites fully; a partial move (about 40% of the way) was not enough. Check each shot against the shots on either side.
+- **One grade per source file.** Shots cut from the same clip share one grade, so they match. Change a single shot on its own only when the user singles it out, and then check it against the others from that clip.
+- **Expect some cameras to need bigger moves.** Canon C500 shots needed larger white balance changes than the other cameras to reach neutral, and a few ran out of range. Judge by the scopes, not by how big the number looks, and say when a control has hit its limit.
+- **Brighten without lifting the blacks.** Raise mids and highlights while holding the black point. Raising exposure alone and pulling blacks back was not a visible enough lift. If a dark shot starts to show noise, stop and say so.
+- **Ask before changing the look of the main interview.** Show it graded and ungraded on the first pass.
+- **Tinted highlights:** pull color out of bright whites that pick up a tint. Take cyan out of window light with an HSL key, not a global change.
 - **Don't grade graphics, logos or stock.**
 - `lumetri.match` matches the whole picture, not the whites, so it was not useful for this.

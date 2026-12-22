@@ -5,9 +5,9 @@
 A set of Claude skills for documentary-style filmmaking. The main one, `film-project`, does two jobs:
 
 1. **Keeps every film project organized** (doc, narrative, branded) in one standard folder layout, with a `STATUS.md` file so Claude can pick up where you left off in any session.
-2. **Runs doc-style films from brief to rough cut** in eight stages, stopping for your approval after each one: brief, shoot prep, transcribe, radio cut, revise, assemble, rough cut and client notes, and color. At every stage it gives you editor's notes on what you hand back.
+2. **Runs doc-style films from brief to finished film** in ten stages, stopping for your approval after each one: brief, shoot prep, transcribe, radio cut, revise, assemble, rough cut and picture lock, color, sound, and delivery. At every stage it gives you editor's notes on what you hand back.
 
-> **Early days.** This works on real projects, including multi-camera interview shoots. A few parts are still unproven: see "Not proven yet" in `skills/film-project/SKILL.md`. Feedback and issues welcome.
+> **Early days.** This works on real projects, including multi-camera interview shoots, color and a sound handoff. The delivery stage is new and a few other parts are unproven: see "Not proven yet" in `skills/film-project/SKILL.md`. Feedback and issues welcome.
 
 ## The folder layout
 
@@ -23,7 +23,7 @@ A set of Claude skills for documentary-style filmmaking. The main one, `film-pro
 
 Footage never goes in the project folder. It stays on your local or external drive.
 
-## The eight stages (doc-style films)
+## The ten stages (doc-style films)
 
 | # | Stage | Done by | You approve |
 |---|---|---|---|
@@ -33,10 +33,12 @@ Footage never goes in the project folder. It stays on your local or external dri
 | 4 | Radio cut | `interview-stringout` | The script |
 | 5 | Revise | `interview-stringout` | The locked script |
 | 6 | Assemble | `film-project` | The assembled sequence |
-| 7 | Rough cut and client notes | `film-project` | Each new version, alternate versions and short cuts |
+| 7 | Rough cut, client notes and picture lock | `film-project` | Each new version, then the lock |
 | 8 | Color | `film-project` | Each grading pass, shot by shot, on a review page with a note box per shot |
+| 9 | Sound | `film-project`, with whoever mixes | The handoff, then the mix |
+| 10 | Captions, export and delivery | `film-project` | The finished files |
 
-Doc style here means subject voice only: no narration, nothing invented, every quote verbatim.
+Doc style here means subject voice only: no narration, nothing invented, every quote verbatim. Claude also checks that trims and splices don't change what the subject meant.
 
 ## What you need
 
@@ -46,8 +48,10 @@ All four skills are in this repo. Part 1 of `film-project` (folder layout and st
 |---|---|---|
 | Pluralyze | Stage 3 sync, only for shoots with more than one camera or separate audio | [github.com/evillollive/Pluralyze](https://github.com/evillollive/Pluralyze) |
 | Whisper Transcriber Suite | Stage 3 transcription | [github.com/Milomilo777/whisper-transcriber-suite](https://github.com/Milomilo777/whisper-transcriber-suite) |
-| FilmCraft (app and command-line tool, same version) | Stages 3 and 6 | [getartcraft.com/apps/filmcraft](https://getartcraft.com/apps/filmcraft) |
+| FilmCraft (app and command-line tool, same version) | Stages 3, 6, 7, 8 and 10 | [getartcraft.com/apps/filmcraft](https://getartcraft.com/apps/filmcraft) |
 | ffmpeg | Pulling audio from camera files | [ffmpeg.org](https://ffmpeg.org) or `brew install ffmpeg` |
+
+**How much depends on FilmCraft:** the brief, shoot prep and radio cut (stages 1, 2, 4 and 5) work with any editing app, as long as you have transcripts with timecodes. From assembly on, the steps are written for FilmCraft. Color also needs a Mac, with a Claude session running on it, because Claude drives the open app. In another app you can still use the checklists and gates, but you do the hands-on work.
 
 Claude also needs access to your projects folder and your footage drive. In the Claude desktop app, add both as connected folders.
 
@@ -76,6 +80,12 @@ Just talk to Claude about your film:
 
 The first time, Claude asks where your projects folder is. After that it reads `STATUS.md` and tells you where things stand.
 
+## Make it yours
+
+Your taste, folder paths and app choices go in one file, `Film preferences.md`, in your projects folder. All four skills read it first, and it wins over their defaults. Claude offers to start it with you, or copy [the blank template](skills/film-project/preferences-template.md) and fill in what you care about.
+
+Keep it private and outside the skills, so updating a skill never overwrites it. Out of the box, the defaults for interview cuts come from one editor's work on several films, so expect to correct a few.
+
 ## What's in here
 
 ```
@@ -84,9 +94,10 @@ tools/build_zips.py           rebuilds the ZIPs from skills/ (run it after chang
 tests/                        tests for the two scripts below
 skills/
   film-project/
-    SKILL.md                  folder layout, status and the eight-stage doc workflow
+    SKILL.md                  folder layout, status and the ten-stage doc workflow
+    preferences-template.md   blank preferences file: your taste, paths and apps
     scripts/extract-audio.sh  pulls every audio channel to its own 16 kHz mono FLAC and prints start timecodes
-    color/grading.md          how to grade in FilmCraft pass by pass, and the user's color taste
+    color/grading.md          how to grade in FilmCraft pass by pass, with neutral defaults
     color/review-page.html    review page template: stills per shot, Looks good / Needs work, notes
     color/manifest-example.json  sample shot list for the review page
   video-creative-brief/

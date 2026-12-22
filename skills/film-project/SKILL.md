@@ -1,19 +1,23 @@
 ---
 name: film-project
-description: Set up, organize or resume any film project (doc, narrative, branded) in a standard folder layout, and run doc-style films in FilmCraft in eight gated stages, from brief through rough cut, client notes, alternate versions, short cuts and color.
+description: Set up, organize or resume any film project (doc, narrative, branded) in a standard folder layout, and run doc-style films in FilmCraft in ten gated stages, from brief through rough cut, client notes, picture lock, color, sound and delivery.
 ---
 
 # Film project
 
-Two parts. Part 1 applies to every film project, whatever kind: where it lives, how its folder is laid out, and how its status is kept. Part 2 is the workflow for doc-style films (brief to assembled cut). Use Part 2 only when the film is doc-style; other kinds of film use Part 1 and whatever workflow fits.
+Two parts. Part 1 applies to every film project, whatever kind: where it lives, how its folder is laid out, and how its status is kept. Part 2 is the workflow for doc-style films (brief to finished film). Use Part 2 only when the film is doc-style; other kinds of film use Part 1 and whatever workflow fits.
 
 # Part 1: Every film project
 
 ## Where
 
-Projects live in one projects folder the user chooses, one subfolder per project: `<projects folder>/<project name>`. A synced cloud folder (Dropbox, Google Drive, OneDrive, iCloud) works well, so files are backed up and reachable from any device. If the user hasn't said where their projects folder is, ask once and note it in the project's `STATUS.md`.
+Projects live in one projects folder the user chooses, one subfolder per project: `<projects folder>/<project name>`. A synced cloud folder (Dropbox, Google Drive, OneDrive, iCloud) works well, so files are backed up and reachable from any device. If the user hasn't said where their projects folder is, ask once and note it in the project's `STATUS.md` and in their preferences file.
 
 Footage never goes in the projects folder: it stays on a local or external drive, connected to the session separately.
+
+## The user's preferences
+
+The user's own taste, paths and app choices live in `Film preferences.md` in their projects folder, not in this skill. Read it at the start of every session. **It wins over any default in the film skills.** If there isn't one, offer once to start it from `preferences-template.md` in this skill's folder, then carry on with the defaults. When the user states a standing preference ("always", "never", "from now on"), add it there and say so. A note about one film goes in that film's `STATUS.md` or edit log instead.
 
 ## Layout
 
@@ -51,7 +55,7 @@ Footage never goes in the projects folder: it stays on a local or external drive
 
 ## Status
 
-Read `STATUS.md` first in every session. Update it whenever something is decided, delivered or approved. If there is none, the project is new: create the layout and the file.
+Read `STATUS.md` first in every session. Update it whenever something is decided, delivered or approved, before ending the session. This holds even when the work was one small job in its own session, such as a sound handoff or a color pass: the next session knows only what the file says. If there is none, the project is new: create the layout and the file.
 
 ## Tidying an existing project
 
@@ -59,7 +63,7 @@ List what's there, propose where each item goes in a short table, get a yes, the
 
 # Part 2: Doc-style films
 
-This part runs a doc-style video project in eight stages and stops for the user's approval after each one. It is thin on purpose: the craft lives in the skills it calls. It holds the order, the gates, and the technical steps no other skill owns (transcribe, assemble and color).
+This part runs a doc-style video project in ten stages and stops for the user's approval after each one. It is thin on purpose: the craft lives in the skills it calls. It holds the order, the gates, and the technical steps no other skill owns (transcribe, assemble, color, sound and delivery).
 
 Doc style means subject voice only. No narration, nothing invented, every quote verbatim.
 
@@ -73,19 +77,22 @@ Doc style means subject voice only. No narration, nothing invented, every quote 
 | 4 | Radio cut | `interview-stringout` | The script, after as many rounds as it takes |
 | 5 | Revise and learn | `interview-stringout` | The locked script |
 | 6 | Assemble | this skill | The assembled sequence |
-| 7 | Rough cut and client notes | this skill | Each new version |
+| 7 | Rough cut, client notes and picture lock | this skill | Each new version, then the lock |
 | 8 | Color | this skill, `color/grading.md` | Each pass, shot by shot, on the review page |
-| 9+ | Later: b-roll selection, sound | not built | |
+| 9 | Sound | this skill, with whoever mixes | The handoff before it goes out, then the mix |
+| 10 | Captions, export and delivery | this skill | The finished files, before they go to the client |
 
-Never start a stage before the gate ahead of it is passed. Never skip the gate because the next step looks obvious. Work in small increments the user can review.
+Color and sound can run at the same time, but only after picture lock. B-roll selection is not a stage yet.
 
-**Editor's notes at every gate.** When the user hands back a stage (brief, questions, radio cut, assembly, each cut version), review it like a seasoned editor and give notes, not just a summary. First say briefly what they kept, changed, moved or added. Then give numbered notes, each one specific and checkable with a timecode or line: music edits that no longer land after a reorder, audio gaps or dropouts, lines that end mid-thought, leftover partial words, pacing, redundancy, guardrail risks (branding, screens, identifying details) and anything needing clearance. Say plainly when something is fine. Keep it short, and log the notes in the edit log.
+Never start a stage before the gate ahead of it is passed. Never skip the gate because the next step looks obvious. If the user chooses to go ahead early, say what it risks once, note it in `STATUS.md` and carry on. Work in small increments the user can review.
+
+**Editor's notes at every gate.** When the user hands back a stage (brief, questions, radio cut, assembly, each cut version), review it like a seasoned editor and give notes, not just a summary. First say briefly what they kept, changed, moved or added. Then give numbered notes, each one specific and checkable with a timecode or line: music edits that no longer land after a reorder, audio gaps or dropouts, trims that change what the subject meant, lines that end mid-thought, leftover partial words, pacing, redundancy, guardrail risks (branding, screens, identifying details) and anything needing clearance. Say plainly when something is fine. Keep it short, and log the notes in the edit log.
 
 If a called skill or app is not installed, say so and point the user to what this workflow needs: the skills `video-creative-brief`, `shoot-prep` and `interview-stringout`, plus Pluralyze (github.com/evillollive/Pluralyze) for shoots with more than one camera or separate audio, Whisper Transcriber Suite (github.com/Milomilo777/whisper-transcriber-suite), FilmCraft, app and command-line tool at the same version (getartcraft.com/apps/filmcraft), and ffmpeg (ffmpeg.org). All the skills are at github.com/evillollive/speak-n-splice. Do not improvise its job.
 
 ### Start of every session
 
-1. Read `STATUS.md` (Part 1). If there is none, set up the project per Part 1 and start at stage 1.
+1. Read the user's `Film preferences.md` and the project's `STATUS.md` (Part 1). If there is no `STATUS.md`, set up the project per Part 1 and start at stage 1.
 2. Check for updates and report what changed: the FilmCraft app and its command-line tool (same version, always), Whisper Transcriber Suite, and the skills this one calls.
 3. Look before asking. List the connected folders and the Applications folder yourself and work out which tools are there. Do not ask the user what is installed.
 4. Then ask, once and up front, for everything only the user can supply. Do not drip questions through the session.
@@ -102,6 +109,9 @@ File locations in the stages below follow the Part 1 layout.
 - Who speaks on the recordings?
 - Target runtime, and any shorter versions.
 - Guardrails the subject set (what must not be shown or said).
+- Does the subject get to see the cut before it goes out? Who else signs off?
+- Who does color and sound, and in which app?
+- Delivery specs: formats, frame sizes (including any vertical or square version), loudness, captions.
 
 ### Stage 1: Brief
 
@@ -154,11 +164,19 @@ Goal: a FilmCraft sequence that matches the locked script, saved as a project th
 
 Gate: the user watches it.
 
-### Stage 7: Rough cut and client notes
+### Stage 7: Rough cut, client notes and picture lock
 
 The user cuts in FilmCraft from the assembly. Claude reviews each version they save and turns client notes into alternate versions.
 
 **Reviewing a version.** Read the saved project (never the open one; say which save date you read). Compare it with the previous version bite by bite: bites added, cut, moved, brought back from Parked, lines pulled fresh from the transcript, trims. List the b-roll, music, stock and graphics added, and how much of the b-roll came from Claude's selects. Pull one frame from every b-roll shot, make a contact sheet, and check it against the subject's guardrails and anything that needs clearance (branding, artwork, stock licences). Log the pass in the edit log.
+
+**Meaning check, on every version.** Trims and splices can change what a line says even when every word is verbatim. For each bite that was trimmed or joined since the last version, whoever did it, read the subject's full answer in the transcript next to the line as cut, and ask:
+- Did the cut drop the setup that says who or what the line is about ("in this field", "for me", "sometimes")?
+- Does a join turn two thoughts into one claim the subject never made?
+- Does it now sound harsher, more certain or more sweeping than the full answer?
+- Would the subject be comfortable hearing it played to people they work with?
+
+Flag every yes with the timecode, the full answer, the line as cut, and a fix in the subject's own words with its length. This is a note, not a veto: the user decides. (Learned when a subject asked to change a line whose setup had been trimmed off: the joined line read as a swipe at the whole field.)
 
 **Client notes.** Answer each note with concrete options built from the cut, the Parked bites and the bank, with timings. Give a view on which is stronger and why. When a note suggests a different structure, offer it as an alternate version rather than replacing the user's cut.
 
@@ -174,13 +192,56 @@ Name versions `<film> v. 2a (what changed)`. Update STATUS.md and the edit log.
 
 **Alternate versions.** When a note or an idea could go more than one way, build each way as its own sequence (`v. 2a`, `v. 2b`) rather than describing the options. Two or three at most, each changing one clear thing, named for what it changes.
 
-**Short cuts.** Once a main edit exists, build short versions straight in FilmCraft, not as scripts: the user would rather watch them. Make three, differing mostly in how they open (an idea in the subject's words, the strongest line as a cold open, the robot or product in action first). Use only bites and b-roll from the main edit, moved as whole sections the same way as alternate versions, and add little or nothing new. Keep the client's must-have lines in all three. Aim for the stated length (about 90 seconds for social), end on the end card, leave music out and say so. Name them `<film> short 1 (what opens it)`. A script first is only for before a main edit exists, or when the user asks for one.
+**Short cuts.** Once the main edit is locked, build short versions straight in FilmCraft, not as scripts: the user would rather watch them. Make three, differing mostly in how they open (an idea in the subject's words, the strongest line as a cold open, the robot or product in action first). Use only bites and b-roll from the main edit, moved as whole sections the same way as alternate versions, and add little or nothing new. Keep the client's must-have lines in all three. Aim for the stated length (about 90 seconds for social), end on the end card, leave music out and say so. Name them `<film> short 1 (what opens it)`. A script first is only for before a main edit exists, or when the user asks for one. Shorts built before the lock go stale: rebuild them from the locked cut rather than patching them.
 
-**Sound handoff (AAF for audio post).** Before the AAF goes to the audio house, check that every stereo source came out stereo. Music, sound effects and logo stings are usually stereo. Put them on stereo tracks in the sequence, not on a mono dialogue track. If the AAF is made in another app (for example DaVinci Resolve), that app can turn stereo clips into mono files that hold only the left channel. Run `ffprobe` on every exported media file for music and effects and confirm it shows 2 channels. If any came out mono, rebuild them in stereo from the originals: same file names, same length (handles included), resampled to the session rate, with the left channel checked against the mono file. Add full-length stereo stems that start at 00:00:00:00 and a README with each cue's in and out timecode. Put them in a folder of their own for the user to share. Send nothing to the audio house without the user's go-ahead.
+**Picture lock.** Lock before color or sound starts. After it, even a small change means re-timing both. Before asking the user to lock, check:
+1. The client has approved the cut.
+2. The subject has seen it, if they were promised a look or the film speaks for them. Send it to them before sound goes out, not after.
+3. The meaning check has been run on the version being locked, and its flags are answered.
+4. Music edits land where they should after any reorder, and no line ends mid-thought.
+5. Clearances are listed with who owes what (artwork, stock, logos, music licences, releases). They take longest, so start them early. An open one doesn't stop the lock unless losing the shot would change the cut.
+
+Then name the locked sequence and its exact length in `STATUS.md`. If something must change after lock, make it in a copy, and write a change list for color and sound: old and new timecodes, the words that changed, and how far everything after it moved.
+
+Gate: the user says it is locked.
 
 ### Stage 8: Color
 
-Goal: a graded copy of the locked cut, approved shot by shot by the user. Follow `color/grading.md`: grade in a `<film> COLOR` copy through the app's control channel from a session on the user's Mac, back up before every pass, and send each pass as a review page built from `color/review-page.html` so the user can mark each shot and leave notes. Start from the user's taste listed there.
+Goal: a graded copy of the locked cut, approved shot by shot by the user. Follow `color/grading.md`: grade in a `<film> COLOR` copy through the app's control channel from a session on the user's Mac, back up before every pass, and send each pass as a review page built from `color/review-page.html` so the user can mark each shot and leave notes. Start from the defaults listed there and the user's own color notes in `Film preferences.md`. If the user grades in another app or hands color off, this stage is the handoff and a check of what comes back: same length, same cut, nothing missing.
+
+Gate: every shot marked approved.
+
+### Stage 9: Sound
+
+Goal: a finished mix, in sync with the locked cut.
+
+**Sound handoff (AAF for audio post).** Before the AAF goes to the audio house, check that every stereo source came out stereo. Music, sound effects and logo stings are usually stereo. Put them on stereo tracks in the sequence, not on a mono dialogue track. If the AAF is made in another app (for example DaVinci Resolve), that app can turn stereo clips into mono files that hold only the left channel. Run `ffprobe` on every exported media file for music and effects and confirm it shows 2 channels. If any came out mono, rebuild them in stereo from the originals: same file names, same length (handles included), resampled to the session rate, with the left channel checked against the mono file. Add full-length stereo stems that start at 00:00:00:00 and a README with each cue's in and out timecode. Put them in a folder of their own for the user to share. Send nothing to the audio house without the user's go-ahead.
+
+FilmCraft's own AAF export has not been tried for this. Test it on a short sequence before relying on it. Send the audio house, with the AAF, a reference video with burned-in timecode and the loudness spec.
+
+**When the mix comes back.** Expect a full mix and splits (dialogue, music, effects).
+1. Run `ffprobe` on each file: 2 channels, the right sample rate, and a length that matches the sequence it was mixed for. If two versions of the cut exist, say which one it fits.
+2. Lay the mix in a copy of the locked, graded sequence, starting at the first frame, and mute the production tracks under it.
+3. Check sync near the start, middle and end, and at every place the cut changed after the handoff.
+4. Measure loudness with ffmpeg's `ebur128` filter and compare it with the spec. Report the number; don't change the mix.
+5. Shorts need sound too. They can usually be built from the splits, plus any line that differs from the main cut.
+
+Gate: the user listens and approves the mix.
+
+### Stage 10: Captions, export and delivery
+
+Goal: finished files that meet the spec, checked before anyone outside sees them.
+
+1. **Confirm the specs** for every version: format, frame size, frame rate, loudness, captions, file names.
+2. **Captions.** Build an SRT for each version from the corrected word timings and the locked sequence, not from a fresh transcription. Words are verbatim to the final audio. Keep to two lines, break at natural pauses, and check every name. Offer burned-in captions for social versions. If the film is about accessibility or the client requires it, raise audio description or a text version early.
+3. **Export** from the graded sequence with the final mix. The user exports in the app unless they ask Claude to drive it.
+4. **Check each file:** `ffprobe` for size, frame rate, length and channels; the first and last frames; no black or missing frames; loudness; captions in sync at the start, middle and end. Tell the user to watch it once all the way through, because these checks don't replace that.
+5. **Clearances:** list anything still open. Say plainly if the film isn't clear to publish.
+6. **Close out.** Put the final files where the user wants them, update `STATUS.md` with what was delivered, and finish the edit log and calibration log.
+
+Nothing goes to the client, the subject or a public page without the user's go-ahead.
+
+Gate: the user approves the finished files.
 
 ### FilmCraft
 
@@ -218,6 +279,7 @@ Learned the hard way:
 
 ### Not proven yet
 
+- Stage 10, and the steps in stage 9 for when a mix comes back. They have not been through a full film. Say so the first time, and note what the user changes.
 - Speaker labels on on-the-fly clips are by reading, unverified.
 - A paper edit in Open Filmmaker Toolkit as the review surface for stages 4 and 5.
 
@@ -225,5 +287,5 @@ Learned the hard way:
 
 - Plain language. The user may not be a coder.
 - Say when something is wrong or could be better. Do not wait to be asked.
-- Subjects get a name key on screen, so the cut needs no self-introduction.
-- All finishing happens in FilmCraft.
+- By default subjects get a name key on screen, so the cut needs no self-introduction.
+- Finishing happens in FilmCraft unless the user's preferences or the project say otherwise.

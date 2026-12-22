@@ -9,12 +9,12 @@ Two documents for the shoot, both built from the approved creative brief and the
 
 ## Before drafting
 
-Read the brief and every source behind it (pre-interview call, talks, bios). Then ask only what the materials do not answer:
+If the user has a `Film preferences.md` in their projects folder, read it first: it wins over the defaults here. Then read the brief and every source behind it (pre-interview call, talks, bios). Then ask only what the materials do not answer:
 
 - How many cameras on the interview, and is audio recorded separately?
 - Who asks the questions, and how long is the interview slot?
 - Locations and rooms available, and the order of the day if it is set.
-- Anything the subject asked not to be shown or asked.
+- Anything the subject asked not to be shown or asked, and whether they were promised a look at the cut.
 
 ## The question list
 

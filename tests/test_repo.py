@@ -82,6 +82,22 @@ class SkillFilesTest(unittest.TestCase):
                     self.assertTrue(first.startswith('#!'), '%s has no #! line' % script)
 
 
+class WorkflowTest(unittest.TestCase):
+    def test_every_skill_reads_the_preferences_file(self):
+        for skill in SKILLS:
+            with self.subTest(skill=skill.name):
+                self.assertIn('`Film preferences.md`', (skill / 'SKILL.md').read_text(encoding='utf-8'))
+
+    def test_readme_and_skill_list_the_same_stages(self):
+        skill = (ROOT / 'skills/film-project/SKILL.md').read_text(encoding='utf-8')
+        readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+        row = re.compile(r'^\| (\d+) \| ([^|]+) \|', re.M)
+        table = [int(n) for n, _ in row.findall(skill)]
+        self.assertEqual(table, list(range(1, len(table) + 1)))
+        self.assertEqual(table, [int(n) for n, _ in row.findall(readme)])
+        self.assertEqual(table, [int(n) for n in re.findall(r'^### Stage (\d+):', skill, re.M)])
+
+
 class HouseStyleTest(unittest.TestCase):
     def test_no_em_dashes(self):
         for p in text_files():
