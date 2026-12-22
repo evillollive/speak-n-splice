@@ -1,6 +1,7 @@
 """Checks on the repository's own files: skill front matter, file references,
 house style, README links and the ZIPs' layout."""
 import json
+import os
 import re
 import unittest
 import zipfile
@@ -67,6 +68,21 @@ class SkillFilesTest(unittest.TestCase):
                 if p.is_file() and p.name != 'SKILL.md' and '__pycache__' not in p.parts:
                     with self.subTest(skill=skill.name, file=p.name):
                         self.assertIn(p.name, text)
+
+    def test_headers_are_strict_yaml(self):
+        # Claude's upload repairs a sloppy header. Stricter readers reject it.
+        try:
+            import yaml
+        except ImportError:
+            if os.environ.get('CI'):
+                raise
+            self.skipTest('PyYAML is not installed')
+        for skill in SKILLS:
+            with self.subTest(skill=skill.name):
+                header = (skill / 'SKILL.md').read_text(encoding='utf-8').split('---\n')[1]
+                fields = yaml.safe_load(header)
+                self.assertEqual(fields['name'], skill.name)
+                self.assertIsInstance(fields['description'], str)
 
     def test_every_skill_has_three_sample_jobs(self):
         cases = json.loads((ROOT / 'evals/cases.json').read_text(encoding='utf-8'))

@@ -18,7 +18,7 @@ jobs:
       - name: Download ZIPs match the skill folders
         run: python3 tools/build_zips.py --check
 
-      - name: Install ffmpeg
+      - name: Install ffmpeg and PyYAML
         timeout-minutes: 5
         run: |
           # GitHub's runners fetch Ubuntu packages from a nearby mirror that can
@@ -30,7 +30,7 @@ jobs:
             fi
           done
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-yaml
           ffmpeg -version | head -n1
 
       - name: Script tests

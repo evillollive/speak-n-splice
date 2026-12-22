@@ -1,6 +1,6 @@
 ---
-name: film-project
-description: Set up, organize or resume a film or video project, and run doc-style films in stages from brief to delivery. Use when the user starts, names, tidies or picks up a film project, asks where a film stands, or wants one job on a film: sync or transcribe footage, assemble a FilmCraft sequence, review a cut or client notes, make short versions, lock picture, color grade, prepare or check an AAF or mix for sound, or caption, export and deliver.
+name: "film-project"
+description: "Set up, organize or resume a film or video project, and run doc-style films in stages from brief to delivery. Use when the user starts, names, tidies or picks up a film project, asks where a film stands, or wants one job on a film: sync or transcribe footage, assemble a FilmCraft sequence, review a cut or client notes, make short versions, lock picture, color grade, prepare or check an AAF or mix for sound, or caption, export and deliver."
 ---
 
 # Film project
