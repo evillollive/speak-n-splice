@@ -44,7 +44,7 @@ They usually edit a downloaded copy. If the edited file is not in the folder, as
 1. Compare their list with the draft: what was cut, reworded, moved.
 2. Build v2 from their version exactly, renumbered. Do not put anything back.
 3. Tell them in a few lines what they changed and what that suggests.
-4. Add the comparison to the user's prep log. Keep it outside the skill, in a folder the user chooses, so it survives skill updates; start it from `prep-log-template.md` in this skill's folder, and ask once where it lives if you don't know. A pattern becomes a rule here only after it shows up on two different shoots.
+4. Add the comparison to the user's prep log. Keep it outside the skill, in a folder the user chooses, so it survives skill updates; start it from `prep-log-template.md` in this skill's folder, and ask once where it lives if you don't know. A pattern becomes a rule only after it shows up on two different shoots. Write the rule in the user's `Film preferences.md`, under "Learned rules", never in this skill, because the next update replaces these files. Tell the user what you added.
 
 ## The shot list
 

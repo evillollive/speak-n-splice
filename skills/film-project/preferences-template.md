@@ -18,6 +18,13 @@ Claude adds to it when you state a standing preference, and tells you when it do
 - Sound done by (you, or an outside audio house):
 - App that exports the AAF for sound:
 
+## Learned rules
+
+Claude adds a rule here once the same pattern shows up on two films or two shoots, with where it was seen. Delete any you disagree with.
+
+- Interview cuts:
+- Interview questions and shot lists:
+
 ## Interview cuts
 
 - Draft length over the target runtime (default: 50% over):

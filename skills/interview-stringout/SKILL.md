@@ -26,7 +26,7 @@ punctuation to smooth a join. A join that does not read is a signal the trim bou
 not something to patch.
 
 **One deliberate exception: bites are sentence-cased at the head.** The first character of a
-presented quote is capitalised, so "we want to double" is rendered "We want to double". That is a
+presented quote is capitalised, so "we open at five" is rendered "We open at five". That is a
 case change at one character and nothing else. It applies to every quote you present, in the cut
 and in the selects bank, and the legend says so.
 
@@ -41,18 +41,22 @@ is not delivered, and no other measure trades against it.
 Parse the transcript into timecoded blocks: in, out, speaker, text. Compute each block's
 duration from its timecodes.
 
-Build the verification harness now, before writing anything:
+Keep every bite in one data file, `cut.json`, from the start: `id`, `tc_in`, `trimmed`, and where
+they apply `clip`, `section`, `corrections`, `small_cuts` and `pieces`. The top of
+`scripts/verify_quotes.py` describes each field. Then check it with that script, in this skill's
+folder. Do not write your own checker:
 
-- Every quoted fragment must appear verbatim in the normalised source text, compared
-  case-insensitively so the sentence-casing above does not read as a violation.
-- Split each quote at its correction markers **and at its join points**. A surviving run that
-  spans a cut will not be found in the source, and a naive three-word check fires dozens of false
-  positives because of it. Every remaining run of three or more words must be found.
-- Align surviving words to source positions with a proper sequence matcher, not a greedy search.
-  Greedy matching stitches a word to whichever position it first occurs in and puts the join in
-  the wrong place.
-- Every timecode cited must exist in the source.
-- Rerun after every revision. Report the counts.
+```
+python3 scripts/verify_quotes.py --transcript <transcript> --cut cut.json
+python3 scripts/verify_quotes.py --transcript <transcript> --cut cut.json --document "<script>.docx"
+```
+
+- Run the first after every revision, and the second on the finished document before delivery.
+- Any FAIL means the run is not delivered. Fix the quote, never the transcript.
+- Read every warning. Most point at a rough join, a cut too small for its marker, or a splice.
+- Report the counts it prints.
+- The transcript can be the Word file or a JSON list. If yours is in another shape, convert it to that
+  JSON without touching the words.
 
 **Durations are indicative, never frame-accurate.** Scale a block's timecode duration by
 surviving word count, but say plainly that speaking rate varies by a factor of two or more within
@@ -98,7 +102,7 @@ expecting better trims; reach for them to answer these:
 
 - **The ending.** Check where the reference set puts the subject's self-identification and what
   the last line is, then propose an ending and raise it with the editor. There is no default.
-  One reference set ended on the subject's ID ("I'm [name], and I am the maintainer of [project]").
+  One reference set ended on the subject's ID ("I'm [name], and I run [the place]").
   Two others ended on a thesis line and had no ID anywhere. Without references, one build put the
   subject's ID at bite 3
   as an introduction, which matched neither.
@@ -133,11 +137,13 @@ Over-pull for the bank: it is shopping stock and generosity belongs there. Group
 Apply in this order.
 
 1. **Kill the run-up.** Every bite starts on its strongest word.
-   "The benefit of the tool is that it brings" → "The tool brings".
-   "So what I do is I use the app" → "I use the app".
-   "So what happens is, as a developer, you raise a pull request" → "You raise a pull request".
+   "The benefit of the oven is that it brings" → "The oven brings".
+   "So what I do is I use the old mixer" → "I use the old mixer".
+   "So what happens is, as a baker, you fold the dough" → "You fold the dough".
 2. **Kill filler.** So, essentially, actually, right now, basically, a little bit of, hopefully
-   just, for example, I think, you know, sometimes, kind of, in order, which, and. Filler at the
+   just, for example, I think, you know, kind of, in order, which, and. Leave any of these in
+   when it limits the claim: "I think" can be a hedge the subject meant, and "sometimes" or "for me"
+   nearly always is (see the meaning check below). Filler at the
    head or tail of a bite goes by moving the span. Filler in the middle of a sentence stays unless
    the cut removes four words or more, per the micro-cut rule below.
 3. **Restatement: keep the first.** Interviewees say a thing, then say it again slightly
@@ -158,15 +164,15 @@ Apply in this order.
    this is" are run-ups, and rule 1 applies to them.
 
 **Rules 3 and 5 are where this goes wrong, so be concrete about them.** The line that sounds like
-writing is the line to suspect. A cold run of this skill kept all three of these and every one of
-them should have gone:
+writing is the line to suspect. A cold run of this skill kept three lines built like these, and
+every one of them should have gone. (Every example in this skill is invented.)
 
-- "I finished the first prototype. *It was small, it was slow, but it was working.*" The second
+- "I built the first oven. *It was crooked, it was cold, but it was ours.*" The second
   sentence is cadence. The fact is in the first.
-- "brings the real world into a playful environment *so you can rebuild parts of the world*",
-  restatement of what "playful environment" already said.
-- "I didn't have a name yet, *so I looked up towns to generate, since that's the country where
-  I live, and* I found out the name was the smallest town in the country". The middle is process,
+- "The shop turns a quiet street into a meeting place *so that people have somewhere to meet*",
+  restatement of what "meeting place" already said.
+- "We needed a name, *so I went through a box of old photographs, because my aunt keeps
+  everything, and* I found the sign from the first shop". The middle is process,
   not information.
 
 The same cold run over-trimmed the plain explanatory passages, how the tool works and what the
@@ -182,8 +188,8 @@ silently.
 
 **Micro-cuts are not free.** Every internal cut spends a `//` marker, and a marker in the middle
 of a sentence costs the reader more than two words of filler cost the runtime. Do not cut fewer
-than about four words unless what you are removing is a whole hedging clause. `the same // behaviors`
-and `then use // agents` are both worse than leaving the filler in.
+than about four words unless what you are removing is a whole hedging clause. `the same // loaves`
+and `then add // flour` are both worse than leaving the filler in.
 
 **The editor's own small cuts are shown without a marker.** They make cuts of one to three words
 themselves. Keep those cuts on rebuild: the words are struck in the source block as usual, and the
@@ -342,15 +348,19 @@ After each pass:
    either: nothing was trimmed, so there is no agreement to measure.
 4. Append the numbers and every divergence to the calibration log without being asked: bite id,
    your call, their call, and the rule it implies or contradicts.
-5. Promote a pattern to a rule here only after it appears on two different films. One appearance
-   stays a note in the log. Contradicted twice, demote or scope it narrower. Contradicted three
+5. Promote a pattern to a rule only after it appears on two different films, and write the rule in
+   the user's `Film preferences.md`, under "Learned rules". Never write it into this skill: the next
+   update replaces these files. Tell the user what you added. If they have no preferences file, offer
+   to start one; until then keep the rule at the top of the calibration log. One appearance stays a
+   note in the log. Contradicted twice, demote or scope it narrower. Contradicted three
    times, delete it: a rule kept alive by rewording is worse than no rule.
 
 **The numbers are noisy. Treat them as such.** Two identical runs, same skill, same transcript,
 same brief, differed by 18 points of recall and placed 33 bites against 45. Any effect smaller
 than that is not an effect. This has three consequences that matter:
 
-- **Do not A/B test edits to this skill.** A single run each side costs a full job and measures
+- **Do not A/B test edits to this skill by score.** (Pass or fail checks on sample jobs are fine: they
+  test whether a rule was followed, not how close a trim came.) A single run each side costs a full job and measures
   variance. Earlier comparisons that appeared to show reference films or worked examples changing
   trim quality were noise, and are retracted in the log.
 - **Promote rules on recurring divergence, not on a metric moving.** The question is whether the

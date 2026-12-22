@@ -136,7 +136,13 @@ def score(blocks, ref, run, ref_name, run_name):
 def load_run(path):
     with open(path, encoding='utf-8') as f:
         d = json.load(f)
-    return {x['tc_in']: x['trimmed'] for x in d}, len(d)
+    # Same file verify_quotes.py checks. Only the cut is scored, and a splice
+    # spans several source blocks, so there is no single block to score it on.
+    d = [x for x in d if x.get('section', 'cut') == 'cut']
+    spliced = [x['tc_in'] for x in d if len(x.get('pieces') or []) > 1]
+    if spliced:
+        print('note: %d splice(s) not scored: %s' % (len(spliced), ', '.join(spliced)), file=sys.stderr)
+    return {x['tc_in']: x['trimmed'] for x in d if x['tc_in'] not in spliced}, len(d)
 
 def main():
     ap = argparse.ArgumentParser()
