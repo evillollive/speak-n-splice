@@ -91,10 +91,13 @@ Keep it private and outside the skills, so updating a skill never overwrites it.
 ```
 downloads/                    ready-to-upload ZIP of each skill
 tools/build_zips.py           rebuilds the ZIPs from skills/ (run it after changing a skill)
-tests/                        tests for the two scripts below
+tools/run_evals.py            runs the sample jobs in evals/ with Claude Code
+evals/                        three sample jobs per skill, with pass or fail checks
+tests/                        tests for the scripts, the ZIPs and the skill files
 skills/
   film-project/
-    SKILL.md                  folder layout, status and the ten-stage doc workflow
+    SKILL.md                  folder layout, status and the map of the ten stages
+    stages/                   how to do each stage, one file each, read only when needed
     preferences-template.md   blank preferences file: your taste, paths and apps
     scripts/extract-audio.sh  pulls every audio channel to its own 16 kHz mono FLAC and prints start timecodes
     color/grading.md          how to grade in FilmCraft pass by pass, with neutral defaults
@@ -107,6 +110,7 @@ skills/
     prep-log-template.md      starting point for your own prep log
   interview-stringout/
     SKILL.md                         turns interview transcripts into a verbatim, trimmed radio cut
+    scripts/verify_quotes.py         checks every quote word for word against the transcript
     scripts/score_pass.py            scores the skill's trims against your edit pass
     calibration-log-template.md      starting point for your own calibration log
 ```
@@ -119,9 +123,9 @@ skills/
 
 ## Interview stringout
 
-Give it interview transcripts, a brief and a target runtime. It pulls selects, trims each bite to the words that earn their place, and delivers a Word document: the cut with every removed word shown struck through, a parked section, a raw selects bank, and flags to check before you lock. Every surviving word is verbatim, checked by script before delivery.
+Give it interview transcripts, a brief and a target runtime. It pulls selects, trims each bite to the words that earn their place, and delivers a Word document: the cut with every removed word shown struck through, a parked section, a raw selects bank, and flags to check before you lock. Every surviving word is verbatim: a tested script, `verify_quotes.py`, checks each one against the transcript before delivery.
 
-It learns from you. After each edit pass you make on its document, it scores how close its trims were to yours and logs the differences. A pattern becomes a rule only after it shows up on two different films.
+It learns from you. After each edit pass you make on its document, it scores how close its trims were to yours and logs the differences. A pattern becomes a rule only after it shows up on two different films, and the rule is saved in your `Film preferences.md`.
 
 Keep your calibration log outside the skill folder (copy `calibration-log-template.md` somewhere of your own), so skill updates never overwrite it.
 
@@ -135,6 +139,12 @@ python3 -m unittest discover -s tests
 ```
 
 The tests need Python 3 and ffmpeg. GitHub runs the same checks on every pull request.
+
+If you changed how a skill behaves, also run its sample jobs. They use your own Claude plan, so GitHub doesn't run them. See [evals/README.md](evals/README.md).
+
+```
+python3 tools/run_evals.py --skill shoot-prep
+```
 
 ## License
 

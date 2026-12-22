@@ -2,7 +2,7 @@
 
 Copy this file to a folder of your own (one per client works well) and keep it there, outside the skill, so updates to the skill never overwrite it.
 
-The skill appends to this log after every edit pass you make on one of its stringouts. A pattern becomes a rule in the skill only after it shows up on two different films.
+The skill appends to this log after every edit pass you make on one of its stringouts. A pattern becomes a rule only after it shows up on two different films, and the rule goes in your `Film preferences.md`.
 
 ## How to read an entry
 

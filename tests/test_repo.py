@@ -1,5 +1,6 @@
 """Checks on the repository's own files: skill front matter, file references,
 house style, README links and the ZIPs' layout."""
+import json
 import re
 import unittest
 import zipfile
@@ -48,12 +49,39 @@ class SkillFilesTest(unittest.TestCase):
     def test_files_named_in_a_skill_exist_in_that_skill(self):
         # A skill is uploaded on its own, so everything it points to must be inside it.
         for skill in SKILLS:
-            text = (skill / 'SKILL.md').read_text(encoding='utf-8')
-            for ref in re.findall(r'`([\w./-]+\.(?:py|sh|md|json|html))`', text):
-                if '/' not in ref and not ref.endswith('-template.md'):
-                    continue
-                with self.subTest(skill=skill.name, ref=ref):
-                    self.assertTrue((skill / ref).is_file(), '%s is not in %s' % (ref, skill.name))
+            for md in skill.rglob('*.md'):
+                text = md.read_text(encoding='utf-8')
+                for ref in re.findall(r'`([\w./-]+\.(?:py|sh|md|json|html))`', text):
+                    if '/' not in ref and not ref.endswith('-template.md'):
+                        continue
+                    if ref.startswith('review/'):
+                        continue  # files the review page is published with
+                    with self.subTest(file=str(md.relative_to(skill)), ref=ref):
+                        self.assertTrue((skill / ref).is_file(), '%s is not in %s' % (ref, skill.name))
+
+    def test_every_extra_file_is_named_in_its_skill(self):
+        # Claude only opens a file it is told about.
+        for skill in SKILLS:
+            text = '\n'.join(p.read_text(encoding='utf-8') for p in skill.rglob('*.md'))
+            for p in skill.rglob('*'):
+                if p.is_file() and p.name != 'SKILL.md' and '__pycache__' not in p.parts:
+                    with self.subTest(skill=skill.name, file=p.name):
+                        self.assertIn(p.name, text)
+
+    def test_every_skill_has_three_sample_jobs(self):
+        cases = json.loads((ROOT / 'evals/cases.json').read_text(encoding='utf-8'))
+        for skill in SKILLS:
+            with self.subTest(skill=skill.name):
+                self.assertGreaterEqual(sum(c['skill'] == skill.name for c in cases), 3)
+        for c in cases:
+            for src in c['files']:
+                self.assertTrue((ROOT / 'evals/files' / src).exists(), src)
+
+    def test_skills_never_save_rules_into_themselves(self):
+        for skill in SKILLS:
+            for md in skill.rglob('*.md'):
+                with self.subTest(file=str(md.relative_to(ROOT))):
+                    self.assertNotRegex(md.read_text(encoding='utf-8'), r'(?i)becomes a rule (here|there|in the skill)|to a rule here')
 
     def test_no_pointer_to_a_readme_the_skill_does_not_ship(self):
         for skill in SKILLS:
@@ -95,7 +123,10 @@ class WorkflowTest(unittest.TestCase):
         table = [int(n) for n, _ in row.findall(skill)]
         self.assertEqual(table, list(range(1, len(table) + 1)))
         self.assertEqual(table, [int(n) for n, _ in row.findall(readme)])
-        self.assertEqual(table, [int(n) for n in re.findall(r'^### Stage (\d+):', skill, re.M)])
+        own = {int(n) for n in re.findall(r'^### Stage (\d+):', skill, re.M)}
+        files = {int(p.name.split('-')[0]) for p in (ROOT / 'skills/film-project/stages').glob('[0-9]*.md')}
+        self.assertEqual(own | files, set(table))
+        self.assertFalse(own & files, 'a stage is described in two places')
 
 
 class HouseStyleTest(unittest.TestCase):
